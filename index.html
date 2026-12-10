@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cowtown Flying Club — Hicks Airfield (T67) | Fort Worth, TX</title>
+  <meta
+    name="description"
+    content="Cowtown Flying Club at Hicks Airfield (T67) in Fort Worth, Texas. Affordable dry-lease Hobbs aircraft rates starting at $75/hr for pilots and student aviators."
+  />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            longhorn: {
+              50: '#FDF5F0',
+              100: '#FBE6DA',
+              500: '#C85A28',
+              600: '#A9461A',
+              700: '#873612',
+            },
+            sky: {
+              500: '#0284C7',
+              600: '#0369A1',
+              700: '#075985',
+            },
+            sand: '#FAF7F4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styling & Range Slider Polish -->
+  <style>
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtle daylight aviation chart grid */
+    .hud-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Active beacon indicator */
+    @keyframes beaconPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.55;
+      }
+    }
+
+    .beacon-dot {
+      animation: beaconPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Hide scrollbar for clean mobile horizontal swipe strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"].aviation-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+
+    input[type="range"].aviation-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #C85A28;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].aviation-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #C85A28;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+
+    /* Safe-area bottom padding on mobile */
+    .pb-safe-mobile {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-longhorn-500 selection:text-white pb-24 sm:pb-0">
+
+  <!-- =====================================================================
+       1. TOP AIRFIELD TELEMETRY BAR & STICKY NAVIGATION
+  ====================================================================== -->
+  <div class="bg-slate-50 border-b border-slate-200/90 text-slate-700 font-mono text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 sm:gap-5">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-slate-900">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 beacon-dot"></span>
+          T67 HICKS AIRFIELD • FORT WORTH, TX
+        </span>
+        <span class="hidden md:inline text-slate-300">|</span>
+        <span class="hidden md:inline text-slate-600">CTAF <strong class="text-slate-900">122.90</strong></span>
+        <span class="hidden lg:inline text-slate-300">|</span>
+        <span class="hidden lg:inline text-slate-600">RWY <strong class="text-slate-900">14/32</strong> (2,695 FT)</span>
+        <span class="hidden xl:inline text-slate-300">|</span>
+        <span class="hidden xl:inline text-longhorn-600 font-bold">DRY LEASE • HOBBS TIME</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="zuluClock" class="text-sky-700 font-bold">00:00Z / 00:00 CT</span>
+        <button
+          type="button"
+          onclick="openPortalModal()"
+          class="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-colors font-semibold"
+        >
+          <i class="fa-solid fa-calendar-check text-longhorn-500 mr-1"></i>Dispatch Board
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo ("logo FWFC.jpg") -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <img
+            src="logo FWFC.jpg"
+            alt="Cowtown Flying Club Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x64/FFFFFF/C85A28?text=COWTOWN+FC';"
+            class="h-11 sm:h-13 w-auto object-contain rounded-lg transition-transform duration-200 group-hover:scale-105"
+          />
+          <div class="leading-tight">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 block">
+              Cowtown Flying Club
+            </span>
+            <span class="font-mono text-[10px] sm:text-[11px] font-medium text-longhorn-600 tracking-wider uppercase block">
+              Hicks Airfield (T67) • Fort Worth
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <a href="#fleet" class="hover:text-slate-900 transition-colors">Fleet &amp; Mission Sim</a>
+          <a href="#savings-sim" class="hover:text-slate-900 transition-colors">Savings Chart</a>
+          <a href="#airfield" class="hover:text-slate-900 transition-colors">T67 Wind Ops</a>
+          <a href="#crew" class="hover:text-slate-900 transition-colors">CFIs &amp; Reviews</a>
+          <a href="#faq" class="hover:text-slate-900 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Header CTA Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openCompareModal()"
+            class="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all inline-flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-code-compare text-sky-600"></i>
+            <span>Compare Fleet</span>
+          </button>
+          <a
+            href="#membership"
+            class="min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-display font-bold text-white bg-longhorn-500 hover:bg-longhorn-600 shadow-sm shadow-longhorn-500/20 transition-all inline-flex items-center"
+          >
+            Join Club ($75/hr+)
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button (>= 44px touch target) -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open Navigation Drawer"
+          class="lg:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 flex items-center justify-center"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Mobile Navigation Drawer -->
+  <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 modal-backdrop lg:hidden" onclick="closeMobileDrawer()"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile Navigation"
+    class="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out lg:hidden flex flex-col justify-between overflow-y-auto"
+  >
+    <div class="p-5 space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="logo FWFC.jpg"
+            alt="Cowtown Flying Club Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/80x44/FFFFFF/C85A28?text=FC';"
+            class="h-9 w-auto object-contain"
+          />
+          <div>
+            <span class="font-display font-bold text-sm text-slate-900 block">Cowtown Flying Club</span>
+            <span class="font-mono text-[10px] text-longhorn-600 font-bold">KT67 • FORT WORTH, TX</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeMobileDrawer()"
+          aria-label="Close Navigation Drawer"
+          class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- T67 Quick Frequency Strip -->
+      <div class="p-3.5 rounded-2xl bg-sand border border-slate-200 font-mono text-xs space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">T67 CTAF / UNICOM</span>
+          <span class="font-bold text-slate-900">122.90 MHz</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">RUNWAY / ELEV</span>
+          <span class="font-bold text-slate-900">14/32 • 852 FT</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">BILLING</span>
+          <span class="font-bold text-longhorn-600">DRY • HOBBS TIME</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <nav class="space-y-1.5">
+        <a href="#fleet" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">
+          <span><i class="fa-solid fa-plane text-longhorn-500 w-5 mr-2"></i>5-Aircraft Fleet &amp; Mission Sim</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+        <a href="#savings-sim" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">
+          <span><i class="fa-solid fa-chart-column text-sky-600 w-5 mr-2"></i>Annual Savings Simulator</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+        <a href="#airfield" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">
+          <span><i class="fa-solid fa-wind text-emerald-600 w-5 mr-2"></i>T67 Runway Wind Calculator</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+        <a href="#crew" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">
+          <span><i class="fa-solid fa-user-pilot text-slate-700 w-5 mr-2"></i>CFIs &amp; Pilot Reviews</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+        <a href="#faq" onclick="closeMobileDrawer()" class="min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">
+          <span><i class="fa-solid fa-circle-question text-slate-500 w-5 mr-2"></i>FAQ</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="closeMobileDrawer(); openCompareModal();"
+          class="min-h-[44px] py-2.5 px-3 rounded-xl bg-white text-slate-900 border border-slate-200 font-display font-bold text-xs"
+        >
+          Compare Planes
+        </button>
+        <button
+          type="button"
+          onclick="closeMobileDrawer(); openPortalModal();"
+          class="min-h-[44px] py-2.5 px-3 rounded-xl bg-slate-900 text-white font-display font-bold text-xs"
+        >
+          Dispatch Board
+        </button>
+      </div>
+      <a
+        href="#membership"
+        onclick="closeMobileDrawer()"
+        class="min-h-[44px] w-full py-3 px-4 rounded-xl bg-longhorn-500 text-white font-display font-bold text-sm flex items-center justify-center"
+      >
+        Apply &amp; Book Hangar Tour
+      </a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       2. HERO SECTION OVER RUNWAY 14 PHOTO ("0512Hicks51218.jpg") + LEAD FORM
+  ====================================================================== -->
+  <section id="top" class="relative min-h-[580px] lg:min-h-[660px] flex items-center overflow-hidden bg-sky-50 border-b border-slate-200">
+    <!-- Full-Bleed Runway 14 Aerial Image -->
+    <img
+      src="0512Hicks51218.jpg"
+      alt="Aerial view of Hicks Airfield Runway 14 in Fort Worth, Texas"
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x900/E0F2FE/0F172A?text=Hicks+Airfield+(T67)+Runway+14';"
+      class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
+    />
+
+    <!-- Soft Frosted Daylight Scrim (Keeps Runway 14 Bright & Clear) -->
+    <div
+      id="heroScrim"
+      class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15 transition-opacity duration-300"
+    ></div>
+
+    <!-- Top-Right Toggle to Inspect Full Unobstructed Runway Photograph -->
+    <div class="absolute top-4 right-4 z-20">
+      <button
+        id="toggleRunwayViewBtn"
+        type="button"
+        onclick="toggleFullRunwayView()"
+        class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-slate-900 border border-slate-200/90 shadow-sm backdrop-blur-md font-mono text-xs font-bold flex items-center gap-2 transition-all"
+      >
+        <i id="toggleRunwayIcon" class="fa-solid fa-eye text-longhorn-500"></i>
+        <span id="toggleRunwayLabel">View Full Runway Photo</span>
+      </button>
+    </div>
+
+    <!-- Hero Grid: Value Proposition + Fast-Track Lead Capture Card -->
+    <div id="heroContentContainer" class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 pb-10 lg:py-14 transition-opacity duration-300">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Column: Headline, Logo Crest & Quick Aircraft Pills -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-xs">
+            <img
+              src="logo FWFC.jpg"
+              alt="Cowtown Flying Club Crest"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x44/FFFFFF/C85A28?text=FC';"
+              class="h-8 w-auto object-contain"
+            />
+            <span class="font-mono text-[11px] sm:text-xs font-bold text-slate-800">
+              HICKS AIRFIELD (T67) • DRY LEASE HOBBS RATES FROM $75/HR
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-[1.12]">
+            Fly Fort Worth Skies Without
+            <span class="text-longhorn-600">FBO Rental Markups.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-700 font-medium max-w-xl leading-relaxed bg-white/80 backdrop-blur-xs p-3.5 rounded-2xl border border-white/90">
+            Member-owned flying club at <strong>Hicks Airfield (T67)</strong> operating 5 aircraft on transparent <strong>dry-lease Hobbs billing</strong> (fuel excluded): <strong>Cessna 150 ($75)</strong>, <strong>Evektor Light Sport ($75)</strong>, <strong>Cherokee 160 ($85)</strong>, <strong>Cessna 172 ($85)</strong>, and <strong>RV-12 Light Sport ($125)</strong>.
+          </p>
+
+          <!-- Touch-Swipeable Quick Aircraft Rate Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" onclick="jumpToAircraft('n6046k')" class="min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-2xs transition-all">
+              N6046K C150 • <span class="text-longhorn-600">$75/hr</span>
+            </button>
+            <button type="button" onclick="jumpToAircraft('n816ev')" class="min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-2xs transition-all">
+              N816EV Evektor • <span class="text-longhorn-600">$75/hr</span>
+            </button>
+            <button type="button" onclick="jumpToAircraft('n5329w')" class="min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-2xs transition-all">
+              N5329W Cherokee • <span class="text-longhorn-600">$85/hr</span>
+            </button>
+            <button type="button" onclick="jumpToAircraft('n84358')" class="min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-2xs transition-all">
+              N84358 C172 • <span class="text-longhorn-600">$85/hr</span>
+            </button>
+            <button type="button" onclick="jumpToAircraft('n616tf')" class="min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-slate-200 text-xs font-mono font-bold text-slate-800 shadow-2xs transition-all">
+              N616TF RV-12 • <span class="text-longhorn-600">$125/hr</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Fast-Track Lead Generation Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-longhorn-600">
+                  Fast-Track Hangar Tour &amp; Info
+                </span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                  Start Flying at T67
+                </h2>
+              </div>
+              <img
+                src="logo FWFC.jpg"
+                alt="Cowtown Flying Club Logo"
+                onerror="this.onerror=null;this.src='https://placehold.co/64x40/FFFFFF/C85A28?text=FC';"
+                class="h-10 w-auto object-contain shrink-0"
+              />
+            </div>
+
+            <form id="heroLeadForm" onsubmit="handleHeroLeadSubmit(event)" class="space-y-3">
+              <div>
+                <label for="heroName" class="block font-mono text-[11px] font-bold text-slate-600 mb-1">YOUR NAME</label>
+                <input
+                  id="heroName"
+                  type="text"
+                  required
+                  placeholder="e.g., Tyler Brooks"
+                  class="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500"
+                />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="heroEmail" class="block font-mono text-[11px] font-bold text-slate-600 mb-1">EMAIL ADDRESS</label>
+                  <input
+                    id="heroEmail"
+                    type="email"
+                    required
+                    placeholder="pilot@example.com"
+                    class="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500"
+                  />
+                </div>
+                <div>
+                  <label for="heroAircraftInterest" class="block font-mono text-[11px] font-bold text-slate-600 mb-1">AIRCRAFT INTEREST</label>
+                  <select
+                    id="heroAircraftInterest"
+                    class="min-h-[44px] w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500"
+                  >
+                    <option value="Cessna 150 N6046K ($75/hr Dry)">N6046K • Cessna 150 ($75/hr)</option>
+                    <option value="Light Sport Evektor N816EV ($75/hr Dry)">N816EV • Evektor LS ($75/hr)</option>
+                    <option value="Piper Cherokee 160 N5329W ($85/hr Dry)">N5329W • Cherokee 160 ($85/hr)</option>
+                    <option value="Cessna 172 N84358 ($85/hr Dry)">N84358 • Cessna 172 ($85/hr)</option>
+                    <option value="Light Sport RV-12 N616TF ($125/hr Dry)">N616TF • RV-12 LS ($125/hr)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="min-h-[48px] w-full py-3.5 px-4 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-sm shadow-md shadow-longhorn-500/20 transition-all flex items-center justify-center gap-2"
+              >
+                <span>Request T67 Tour &amp; Club Packet</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+
+            <div
+              id="heroLeadSuccess"
+              class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"
+            >
+              <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>
+              Request logged! A Cowtown Flying Club officer at T67 will follow up with tour times and membership details.
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
+              <span><i class="fa-solid fa-shield-halved text-sky-600 mr-1"></i>Member-Owned Non-Profit</span>
+              <a href="#membership" class="text-longhorn-600 font-bold hover:underline">Full Application →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. DYNAMIC FLEET EXPLORER, MISSION RANGE SIMULATOR & COMPARE DRAWER
+  ====================================================================== -->
+  <section id="fleet" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Category Filter Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/25">
+            5-Aircraft Hangar Lineup • T67
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-4 tracking-tight">
+            Cowtown Flying Club Fleet &amp; Mission Simulator
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Swipe or tap any tail number below to simulate Texas cross-country legs, Hobbs dry cost, fuel burn, and payload capacity.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+          <div class="inline-flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200" role="tablist">
+            <button type="button" onclick="filterFleet('all')" data-filter="all" class="fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-2xs transition-all">
+              All (5)
+            </button>
+            <button type="button" onclick="filterFleet('trainer')" data-filter="trainer" class="fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+              Trainer ($75)
+            </button>
+            <button type="button" onclick="filterFleet('crosscountry')" data-filter="crosscountry" class="fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+              4-Seat ($85)
+            </button>
+            <button type="button" onclick="filterFleet('lightsport')" data-filter="lightsport" class="fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+              Light Sport ($75–$125)
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="openCompareModal()"
+            class="min-h-[44px] px-4 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-display font-bold text-xs sm:text-sm flex items-center gap-2 transition-all"
+          >
+            <i class="fa-solid fa-code-compare"></i>
+            <span>Compare Side-by-Side</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dry Lease & Hobbs Billing Policy Callout -->
+      <div class="mb-10 px-4 py-3.5 rounded-2xl bg-amber-50 border border-amber-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-gas-pump"></i>
+          </div>
+          <span>
+            <strong class="text-slate-900">Dry Lease &amp; Hobbs Billing:</strong> All club rates are <strong class="text-longhorn-600">Dry Lease (fuel is not included)</strong> and billed strictly by <strong class="text-slate-900">Hobbs time</strong>. Pilots refuel after flight (100LL or approved 91+ Mogas on Light Sport aircraft).
+          </span>
+        </div>
+        <span class="font-mono text-xs font-extrabold text-amber-800 bg-white px-3 py-1 rounded-lg border border-amber-200 shrink-0 self-start sm:self-auto">
+          DRY LEASE • FUEL EXCLUDED • HOBBS
+        </span>
+      </div>
+
+      <!-- Dynamic Interactive Aircraft Spotlight & Texas Mission Range Simulator -->
+      <div id="aircraftSpotlightPanel" class="mb-12 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-sky-50/50 border border-slate-200 shadow-lg overflow-hidden">
+        <!-- Touch-Swipeable Tail Selector Bar -->
+        <div class="bg-slate-100/90 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-longhorn-500 beacon-dot"></span>
+            <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-slate-800">Interactive Spotlight &amp; Mission Planner</span>
+          </div>
+          <div id="spotlightTailTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+            <!-- Rendered by renderSpotlightTabs() -->
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-8 grid lg:grid-cols-12 gap-7 items-start">
+          <!-- Left 5 Cols: Aircraft Visual & Core Gauges -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-60 sm:h-68 bg-slate-100">
+              <img
+                id="spotImg"
+                src=""
+                alt="Selected Aircraft"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Cowtown+Flying+Club+Aircraft';"
+                class="w-full h-full object-cover transition-all duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/15 to-transparent"></div>
+              <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                <span id="spotTailBadge" class="px-3 py-1 rounded-lg bg-white/95 text-slate-900 font-mono text-xs font-extrabold shadow-2xs">N6046K</span>
+                <span id="spotCatBadge" class="px-3 py-1 rounded-lg bg-longhorn-500 text-white font-mono text-[11px] font-bold shadow-2xs">TRAINER</span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
+                <div>
+                  <span id="spotLicense" class="font-mono text-[11px] text-amber-300 font-semibold uppercase block">Student / Private Pilot</span>
+                  <h3 id="spotTitle" class="font-display font-bold text-xl sm:text-2xl leading-tight">Cessna 150 (N6046K)</h3>
+                </div>
+                <div class="text-right bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
+                  <span id="spotPrice" class="font-mono font-bold text-xl text-amber-300 block leading-none">$75/hr</span>
+                  <span class="font-mono text-[10px] text-slate-300">DRY • HOBBS</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="spotSummary" class="text-sm text-slate-700 leading-relaxed"></p>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <span class="font-mono text-[10px] font-semibold text-slate-500 block">DRY HOBBS</span>
+                <span id="spotDryGauge" class="font-mono font-bold text-base text-longhorn-600">$75/hr</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <span class="font-mono text-[10px] font-semibold text-slate-500 block">FUEL BURN</span>
+                <span id="spotBurnGauge" class="font-mono font-bold text-base text-sky-700">~5.5 GPH</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <span class="font-mono text-[10px] font-semibold text-slate-500 block">CRUISE / SEATS</span>
+                <span id="spotCruiseGauge" class="font-mono font-bold text-base text-slate-900">95 KT</span>
+                <span id="spotSeatsGauge" class="font-mono text-[10px] text-slate-500 block">2 Seats</span>
+              </div>
+            </div>
+
+            <div id="spotAvionicsTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Right 7 Cols: Interactive Mission & Texas Range Simulator -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-700">Interactive Mission Planner from KT67</span>
+                <h4 class="font-display font-bold text-lg text-slate-900">Trip Range, Fuel &amp; Hobbs Cost Simulator</h4>
+              </div>
+              <span id="missionPayloadStatus" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                WITHIN MAX PAYLOAD
+              </span>
+            </div>
+
+            <!-- Interactive Sliders -->
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="missionHoursSlider" class="font-mono text-[11px] font-bold text-slate-600">FLIGHT TIME</label>
+                  <span class="font-mono text-sm font-extrabold text-longhorn-600"><span id="missionHoursVal">1.5</span> hrs</span>
+                </div>
+                <input
+                  id="missionHoursSlider"
+                  type="range"
+                  min="0.5"
+                  max="4.0"
+                  step="0.5"
+                  value="1.5"
+                  oninput="updateMissionSimulator()"
+                  class="w-full aviation-slider"
+                />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+                  <span>0.5h Local</span>
+                  <span>4.0h XC</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="missionPayloadSlider" class="font-mono text-[11px] font-bold text-slate-600">CREW + BAGS</label>
+                  <span class="font-mono text-sm font-extrabold text-slate-900"><span id="missionPayloadVal">360</span> lbs</span>
+                </div>
+                <input
+                  id="missionPayloadSlider"
+                  type="range"
+                  min="160"
+                  max="720"
+                  step="20"
+                  value="360"
+                  oninput="updateMissionSimulator()"
+                  class="w-full aviation-slider"
+                />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+                  <span>Solo (160)</span>
+                  <span>Full (720)</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="missionFuelSlider" class="font-mono text-[11px] font-bold text-slate-600">FUEL $/GAL</label>
+                  <span class="font-mono text-sm font-extrabold text-sky-700">$<span id="missionFuelVal">5.85</span></span>
+                </div>
+                <input
+                  id="missionFuelSlider"
+                  type="range"
+                  min="3.50"
+                  max="7.00"
+                  step="0.05"
+                  value="5.85"
+                  oninput="updateMissionSimulator()"
+                  class="w-full aviation-slider"
+                />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+                  <span>$3.50 Mogas</span>
+                  <span>$7.00 100LL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Texas Range Radar Diagram + Trip Totals -->
+            <div class="grid sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-6 rounded-2xl bg-sky-50/70 border border-slate-200 p-3">
+                <svg viewBox="0 0 260 155" class="w-full h-auto" role="img" aria-label="Texas Destination Range Rings from Hicks Airfield T67">
+                  <rect x="0" y="0" width="260" height="155" rx="10" fill="#F8FAFC" />
+                  <!-- Range Rings centered at T67 (130, 62) -->
+                  <circle cx="130" cy="62" r="24" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3" />
+                  <circle cx="130" cy="62" r="48" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3" />
+                  <circle cx="130" cy="62" r="74" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3" />
+
+                  <!-- Dynamic Range Circle -->
+                  <circle
+                    id="missionRangeCircle"
+                    cx="130"
+                    cy="62"
+                    r="38"
+                    fill="rgba(200, 90, 40, 0.14)"
+                    stroke="#C85A28"
+                    stroke-width="2"
+                  />
+
+                  <!-- KT67 Origin -->
+                  <circle cx="130" cy="62" r="4" fill="#0F172A" />
+                  <text x="136" y="60" fill="#0F172A" font-family="JetBrains Mono" font-size="8" font-weight="bold">KT67</text>
+
+                  <!-- Texas Destinations -->
+                  <g id="destGranbury">
+                    <circle cx="106" cy="76" r="3" fill="#0284C7" />
+                    <text x="100" y="86" text-anchor="end" fill="#334155" font-family="JetBrains Mono" font-size="7">KGDJ (38nm)</text>
+                  </g>
+                  <g id="destWaco">
+                    <circle cx="144" cy="96" r="3" fill="#0284C7" />
+                    <text x="150" y="99" fill="#334155" font-family="JetBrains Mono" font-size="7">KACT (88nm)</text>
+                  </g>
+                  <g id="destOKC">
+                    <circle cx="126" cy="18" r="3" fill="#0284C7" />
+                    <text x="133" y="21" fill="#334155" font-family="JetBrains Mono" font-size="7">KPWA (155nm)</text>
+                  </g>
+                  <g id="destAustin">
+                    <circle cx="134" cy="126" r="3" fill="#0284C7" />
+                    <text x="140" y="129" fill="#334155" font-family="JetBrains Mono" font-size="7">KAUS (175nm)</text>
+                  </g>
+                  <g id="destFredericksburg">
+                    <circle cx="96" cy="134" r="3" fill="#0284C7" />
+                    <text x="90" y="142" text-anchor="end" fill="#334155" font-family="JetBrains Mono" font-size="7">KT82 (205nm)</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sm:col-span-6 space-y-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <span class="font-mono text-xs text-slate-600">EST. RANGE (STILL AIR)</span>
+                  <span id="missionRangeNm" class="font-mono text-sm font-extrabold text-slate-900">143 NM</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <span class="font-mono text-xs text-slate-600">HOBBS DRY LEASE</span>
+                  <span id="missionDryCost" class="font-mono text-sm font-extrabold text-longhorn-600">$112.50</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <span class="font-mono text-xs text-slate-600">EST. FUEL (<span id="missionGallonsLabel">8.3</span> GAL)</span>
+                  <span id="missionFuelCost" class="font-mono text-sm font-extrabold text-sky-700">$48.26</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-emerald-900">EST. TOTAL TRIP</span>
+                  <span id="missionTotalCost" class="font-mono text-base font-extrabold text-emerald-700">$160.76</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reachable Destinations Pills -->
+            <div class="p-3 rounded-xl bg-sand border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono font-bold text-slate-700">REACHABLE ONE-WAY DESTINATIONS:</span>
+              <span id="reachableDestText" class="font-semibold text-longhorn-700">Granbury (KGDJ) • Local DFW Pattern &amp; Practice</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button
+                id="spotCheckoutBtn"
+                type="button"
+                class="min-h-[46px] py-3 px-4 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-plane-departure"></i>
+                <span id="spotCheckoutLabel">Schedule Checkout in N6046K</span>
+              </button>
+              <button
+                id="spotDetailsBtn"
+                type="button"
+                class="min-h-[46px] py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-sliders text-sky-400"></i>
+                <span>Full Specs &amp; Avionics</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Swipe Carousel + Desktop 3-Column Grid for All 5 Fleet Cards -->
+      <div class="flex items-center justify-between mb-3 sm:hidden">
+        <span class="font-mono text-[11px] font-bold text-slate-500 uppercase">Swipe Fleet Cards →</span>
+        <span class="font-mono text-[11px] font-bold text-longhorn-600">5 Aircraft at T67</span>
+      </div>
+      <div id="fleetGrid" class="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none no-scrollbar sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 pb-2 sm:pb-0"></div>
+
+      <!-- Interactive Savings & Annual Flight Cost Simulator with Live Bar Chart -->
+      <div id="savings-sim" class="mt-16 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-orange-50/40 text-slate-900 p-6 sm:p-10 border border-slate-200 shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 hud-grid pointer-events-none"></div>
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-longhorn-600">
+                Interactive Savings &amp; Break-Even Simulator
+              </span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">
+                Hobbs Dry Rate + Fuel vs. DFW FBO Rentals
+              </h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Adjust your monthly Hobbs hours and fuel price to visualize annual cost savings and your break-even flight hours.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calcAircraft" class="block font-mono text-xs font-bold text-slate-600 mb-1.5">SELECT CLUB AIRCRAFT (DRY HOBBS)</label>
+                <select id="calcAircraft" onchange="updateCostEstimator()" class="min-h-[46px] w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-semibold shadow-2xs focus:outline-none focus:border-longhorn-500">
+                  <option value="75|5.5|155|Cessna 150 (N6046K)">Cessna 150 — N6046K ($75/hr Dry)</option>
+                  <option value="75|3.8|158|Light Sport Evektor (N816EV)">Light Sport Evektor — N816EV ($75/hr Dry)</option>
+                  <option value="85|8.5|178|Piper Cherokee 160 (N5329W)">Piper Cherokee 160 — N5329W ($85/hr Dry)</option>
+                  <option value="85|8.5|182|Cessna 172 (N84358)" selected>Cessna 172 — N84358 ($85/hr Dry)</option>
+                  <option value="125|4.5|185|Light Sport RV-12 (N616TF)">Light Sport RV-12 — N616TF ($125/hr Dry)</option>
+                </select>
+              </div>
+              <div>
+                <label for="calcFuelPrice" class="block font-mono text-xs font-bold text-slate-600 mb-1.5">EST. FUEL PRICE ($ / GAL)</label>
+                <select id="calcFuelPrice" onchange="updateCostEstimator()" class="min-h-[46px] w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-semibold shadow-2xs focus:outline-none focus:border-longhorn-500">
+                  <option value="3.85">$3.85 / gal (91 Mogas — Light Sport)</option>
+                  <option value="5.50">$5.50 / gal (Regional Self-Serve 100LL)</option>
+                  <option value="5.85" selected>$5.85 / gal (T67 Typical Self-Serve 100LL)</option>
+                  <option value="6.45">$6.45 / gal (DFW FBO Full-Serve 100LL)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <label for="hoursSlider" class="font-mono text-xs font-bold uppercase tracking-wider text-slate-600">Monthly Hobbs Flight Hours</label>
+                <span class="font-mono text-2xl font-extrabold text-longhorn-600"><span id="hoursDisplay">10</span> <span class="text-xs font-semibold text-slate-500">HOBBS HRS / MO</span></span>
+              </div>
+              <input id="hoursSlider" type="range" min="2" max="30" value="10" oninput="updateCostEstimator()" class="w-full aviation-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-slate-500 mt-2">
+                <span>2 hrs/mo</span>
+                <span>12 hrs/mo</span>
+                <span>30 hrs/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Bar Comparison & Annual Breakdown -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-white border border-slate-200 shadow-md p-6 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <span class="font-mono text-xs font-bold text-slate-600" id="calcTailHeader">CESSNA 172 (N84358)</span>
+                <span class="font-mono text-xs text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 font-bold" id="annualHoursBadge">120 HOBBS HRS / YR</span>
+              </div>
+
+              <!-- Live Visual Cost Comparison Bars -->
+              <div class="space-y-3">
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-900">Cowtown Flying Club (Dues + Dry Hobbs + Fuel)</span>
+                    <span id="clubTotalAnnualBarLabel" class="font-mono text-longhorn-600">$16,527 / yr</span>
+                  </div>
+                  <div class="w-full h-4 rounded-full bg-slate-100 overflow-hidden flex border border-slate-200">
+                    <div id="barDrySegment" class="h-full bg-longhorn-500 transition-all duration-300" style="width: 47%" title="Dry Hobbs"></div>
+                    <div id="barFuelSegment" class="h-full bg-sky-500 transition-all duration-300" style="width: 27%" title="Est. Fuel"></div>
+                    <div id="barDuesSegment" class="h-full bg-slate-700 transition-all duration-300" style="width: 3%" title="Annual Dues"></div>
+                  </div>
+                  <div class="flex flex-wrap gap-3 mt-1.5 font-mono text-[10px] text-slate-500">
+                    <span><span class="inline-block w-2 h-2 rounded-full bg-longhorn-500 mr-1"></span>Dry: <strong id="clubDryAnnual" class="text-slate-800">$10,200</strong></span>
+                    <span><span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span>Fuel: <strong id="clubFuelAnnual" class="text-slate-800">$5,967</strong></span>
+                    <span><span class="inline-block w-2 h-2 rounded-full bg-slate-700 mr-1"></span>Dues: <strong class="text-slate-800">$360</strong></span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-500">Typical DFW FBO Wet Rental</span>
+                    <span id="fboAnnualCost" class="font-mono text-slate-500 line-through">$21,840 / yr</span>
+                  </div>
+                  <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden">
+                    <div class="h-full bg-slate-400 w-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="font-mono text-[10px] text-slate-500 block">EFFECTIVE ALL-IN RATE</span>
+                  <span class="font-mono text-base font-extrabold text-longhorn-600" id="effectiveHourlyCost">~$137.73 / hr</span>
+                </div>
+                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                  <span class="font-mono text-[10px] text-sky-700 block">DUES BREAK-EVEN</span>
+                  <span class="font-mono text-base font-extrabold text-sky-800" id="breakEvenHours">~8.2 hrs / yr</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block">Estimated Annual Savings</span>
+                <span class="font-display font-bold text-3xl text-emerald-700" id="annualSavings">$5,313 / yr</span>
+                <span class="text-xs font-medium text-emerald-800 block mt-1" id="extraHoursMsg">That's ~38 extra Hobbs hours in your logbook!</span>
+              </div>
+
+              <a href="#membership" class="min-h-[48px] w-full py-3.5 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-sm text-center shadow-sm transition-all flex items-center justify-center">
+                Apply to Fly Our Fleet at T67
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. HICKS AIRFIELD (T67) LIVE WIND & CROSSWIND CALCULATOR
+  ====================================================================== -->
+  <section id="airfield" class="py-16 sm:py-24 bg-sand border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-longhorn-600 bg-longhorn-500/10 px-3 py-1 rounded-full border border-longhorn-500/20">
+            Home Base Operations • T67
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+            Built Around Hicks Airfield (T67)
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Located northwest of Fort Worth in Tarrant County, Hicks Airfield (Runway 14/32, 2,695' × 40') gives Cowtown Flying Club pilots uncongested access to North Texas practice areas and nearby towered airports.
+          </p>
+
+          <div class="grid sm:grid-cols-3 lg:grid-cols-1 gap-3 pt-1">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-longhorn-500/10 text-longhorn-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-wrench"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">Well-Kept Fleet &amp; Hobbs Transparency</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Consistent maintenance standards across all 5 club aircraft.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-700 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">DFW Airspace Access</h3>
+                <p class="text-xs text-slate-600 mt-0.5">ADS-B equipped aircraft ready for local currency and cross-country trips.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Runway 14/32 Wind & Crosswind Component Calculator -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-white p-5 sm:p-7 border border-slate-200 shadow-lg space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-slate-500 uppercase">Interactive T67 Wind &amp; Crosswind Calculator</span>
+                <h3 class="font-display font-bold text-lg text-slate-900">KT67 • Runway 14 (140°) / Runway 32 (320°)</h3>
+              </div>
+              <span id="recommendedRwyBadge" class="px-3 py-1.5 rounded-xl font-mono text-xs font-extrabold bg-longhorn-500 text-white">
+                RECOMMENDED: RWY 14
+              </span>
+            </div>
+
+            <!-- Wind Direction & Speed Controls -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="windDirSlider" class="font-mono text-xs font-bold text-slate-700">WIND DIRECTION</label>
+                  <span class="font-mono text-sm font-extrabold text-sky-700"><span id="windDirVal">170</span>°</span>
+                </div>
+                <input
+                  id="windDirSlider"
+                  type="range"
+                  min="0"
+                  max="360"
+                  step="10"
+                  value="170"
+                  oninput="updateWindCalculator()"
+                  class="w-full aviation-slider"
+                />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+                  <span>000° N</span>
+                  <span>180° S</span>
+                  <span>360° N</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="windSpeedSlider" class="font-mono text-xs font-bold text-slate-700">WIND SPEED</label>
+                  <span class="font-mono text-sm font-extrabold text-longhorn-600"><span id="windSpeedVal">12</span> KTS</span>
+                </div>
+                <input
+                  id="windSpeedSlider"
+                  type="range"
+                  min="0"
+                  max="30"
+                  step="1"
+                  value="12"
+                  oninput="updateWindCalculator()"
+                  class="w-full aviation-slider"
+                />
+                <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+                  <span>0 KT Calm</span>
+                  <span>15 KT</span>
+                  <span>30 KT Gusty</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Compass & Runway Diagram -->
+            <div class="grid sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-7 rounded-2xl bg-sky-50/60 border border-slate-200 p-3">
+                <svg viewBox="0 0 320 175" class="w-full h-auto" role="img" aria-label="Hicks Airfield Runway 14/32 Wind Vector Diagram">
+                  <rect x="0" y="0" width="320" height="175" rx="12" fill="#F8FAFC" />
+                  <circle cx="160" cy="88" r="66" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <text x="160" y="16" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="9" font-weight="bold">N (360°)</text>
+                  <text x="160" y="168" text-anchor="middle" fill="#475569" font-family="JetBrains Mono" font-size="9" font-weight="bold">S (180°)</text>
+                  <text x="242" y="91" fill="#475569" font-family="JetBrains Mono" font-size="9" font-weight="bold">E</text>
+                  <text x="72" y="91" text-anchor="end" fill="#475569" font-family="JetBrains Mono" font-size="9" font-weight="bold">W</text>
+
+                  <!-- Runway 14/32 oriented at 140°/320° (50° from horizontal in SVG) -->
+                  <g transform="translate(160, 88) rotate(50)">
+                    <rect x="-56" y="-11" width="112" height="22" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="1.5" />
+                    <line x1="-44" y1="0" x2="44" y2="0" stroke="#F8FAFC" stroke-width="1.6" stroke-dasharray="6 5" />
+                    <text x="-46" y="3.5" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8" font-weight="bold" transform="rotate(-90 -46 0)">14</text>
+                    <text x="46" y="3.5" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8" font-weight="bold" transform="rotate(90 46 0)">32</text>
+                  </g>
+
+                  <!-- Dynamic Wind Vector Arrow -->
+                  <g id="windVectorGroup" transform="translate(160, 88) rotate(170)">
+                    <line x1="0" y1="-64" x2="0" y2="-22" stroke="#C85A28" stroke-width="3" />
+                    <polygon points="0,-18 -5,-28 5,-28" fill="#C85A28" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Calculated Components -->
+              <div class="sm:col-span-5 space-y-2.5 font-mono text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-[10px] text-slate-500 block">ACTIVE HEADWIND</span>
+                  <span id="headwindComponentVal" class="text-base font-extrabold text-emerald-700">+10 KTS HEADWIND</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-[10px] text-slate-500 block">CROSSWIND COMPONENT</span>
+                  <span id="crosswindComponentVal" class="text-base font-extrabold text-sky-700">6 KTS X-WIND</span>
+                </div>
+                <div class="p-3 rounded-xl bg-sand border border-slate-200 text-[11px] text-slate-700">
+                  <strong>KT67 Field Data:</strong><br />
+                  Elev 852' MSL • CTAF 122.90<br />
+                  2,695' × 40' Asphalt
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CFIs, CLUB CREW & SWIPEABLE PILOT REVIEWS
+  ====================================================================== -->
+  <section id="crew" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/25">
+            Hicks Airfield (T67) • Club-Approved CFIs
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-4 tracking-tight">
+            Flight Instructors &amp; Contact Directory
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            Reach out directly to our club-approved CFIs at Hicks Airfield (T67) for Private, Instrument, Commercial, Multi-Engine, or CFI training and aircraft checkouts.
+          </p>
+        </div>
+
+        <!-- Interactive Instructor Filter Pills (By Aircraft or Rating) -->
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 self-start lg:self-auto" role="tablist" aria-label="Filter Club Flight Instructors">
+          <button type="button" onclick="filterInstructors('all')" data-cfi-filter="all" class="cfi-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-2xs transition-all">
+            All CFIs (4)
+          </button>
+          <button type="button" onclick="filterInstructors('Cessna 150')" data-cfi-filter="Cessna 150" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Cessna 150
+          </button>
+          <button type="button" onclick="filterInstructors('Cessna 172')" data-cfi-filter="Cessna 172" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Cessna 172
+          </button>
+          <button type="button" onclick="filterInstructors('Cherokee PA-28')" data-cfi-filter="Cherokee PA-28" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Cherokee PA-28
+          </button>
+          <button type="button" onclick="filterInstructors('RV-12iS')" data-cfi-filter="RV-12iS" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            RV-12iS
+          </button>
+          <button type="button" onclick="filterInstructors('CFII')" data-cfi-filter="CFII" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Instrument / CFII
+          </button>
+          <button type="button" onclick="filterInstructors('ATP')" data-cfi-filter="ATP" class="cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            ATP / MEI / A&amp;P
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 2x2 Desktop / Stacked Mobile Grid of Club-Approved Instructors -->
+      <div id="instructorsGrid" class="grid md:grid-cols-2 gap-6 sm:gap-7"></div>
+
+      <!-- Touch-Swipeable Pilot Testimonials -->
+      <div id="testimonials" class="mt-14 pt-12 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-4 sm:hidden">
+          <span class="font-mono text-[11px] font-bold text-slate-500 uppercase">Swipe Member Reviews →</span>
+        </div>
+        <div class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none no-scrollbar md:grid-cols-3 gap-5 sm:gap-6">
+          <blockquote class="min-w-[84vw] sm:min-w-[320px] md:min-w-0 snap-center p-6 rounded-2xl bg-sand border border-slate-200/80">
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              “Flying N6046K and N816EV at $75/hr dry on Hobbs time lets me fly way more often than I ever could renting wet at a big airport.”
+            </p>
+            <footer class="font-mono text-xs font-bold text-slate-900">
+              — Marcus D. <span class="text-longhorn-600 block font-normal">Private Pilot • T67</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="min-w-[84vw] sm:min-w-[320px] md:min-w-0 snap-center p-6 rounded-2xl bg-sand border border-slate-200/80">
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              “Having both four-seat options like N84358 and N5329W at $85/hr dry plus Light Sport choices makes Cowtown Flying Club a standout value in Fort Worth.”
+            </p>
+            <footer class="font-mono text-xs font-bold text-slate-900">
+              — Hannah P. <span class="text-sky-700 block font-normal">Instrument Candidate • T67</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="min-w-[84vw] sm:min-w-[320px] md:min-w-0 snap-center p-6 rounded-2xl bg-sand border border-slate-200/80">
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              “The RV-12 (N616TF) at $125/hr dry is crisp, responsive, and easy on fuel. Touring the hangar at T67 made joining a no-brainer.”
+            </p>
+            <footer class="font-mono text-xs font-bold text-slate-900">
+              — Owen K. <span class="text-emerald-700 block font-normal">Sport Pilot • T67</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. MEMBERSHIP APPLICATION & FAQ ACCORDION
+  ====================================================================== -->
+  <section id="membership" class="py-16 sm:py-24 bg-sand border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Membership Application Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-lg">
+          <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+            <div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-longhorn-600">
+                Join Cowtown Flying Club
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">
+                Membership &amp; Tour Application
+              </h2>
+            </div>
+            <img
+              src="logo FWFC.jpg"
+              alt="Cowtown Flying Club Logo"
+              onerror="this.onerror=null;this.src='https://placehold.co/90x50/FFFFFF/C85A28?text=FC';"
+              class="h-12 w-auto object-contain shrink-0"
+            />
+          </div>
+
+          <form id="membershipForm" onsubmit="handleMembershipSubmit(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appFullName" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">FULL NAME *</label>
+                <input id="appFullName" type="text" required placeholder="First and Last Name" class="min-h-[46px] w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500" />
+              </div>
+              <div>
+                <label for="appEmail" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">EMAIL ADDRESS *</label>
+                <input id="appEmail" type="email" required placeholder="you@example.com" class="min-h-[46px] w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label for="appPhone" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">PHONE NUMBER *</label>
+                <input id="appPhone" type="tel" required placeholder="(817) 555-0194" class="min-h-[46px] w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500" />
+              </div>
+              <div>
+                <label for="appCertificate" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">PILOT LEVEL</label>
+                <select id="appCertificate" class="min-h-[46px] w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500">
+                  <option value="Student Pilot">Student Pilot</option>
+                  <option value="Sport Pilot">Sport Pilot</option>
+                  <option value="Private Pilot">Private Pilot</option>
+                  <option value="Instrument / Commercial+">Instrument / Commercial+</option>
+                </select>
+              </div>
+              <div>
+                <label for="appAircraft" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">PRIMARY AIRCRAFT</label>
+                <select id="appAircraft" class="min-h-[46px] w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500">
+                  <option value="N6046K Cessna 150 ($75/hr Dry)">N6046K C150 ($75/hr)</option>
+                  <option value="N816EV Evektor LS ($75/hr Dry)">N816EV Evektor ($75/hr)</option>
+                  <option value="N5329W Cherokee 160 ($85/hr Dry)">N5329W Cherokee ($85/hr)</option>
+                  <option value="N84358 Cessna 172 ($85/hr Dry)">N84358 C172 ($85/hr)</option>
+                  <option value="N616TF RV-12 LS ($125/hr Dry)">N616TF RV-12 ($125/hr)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="appGoals" class="block font-mono text-xs font-bold text-slate-700 mb-1.5">AVIATION GOALS &amp; QUESTIONS</label>
+              <textarea id="appGoals" rows="3" placeholder="Tell us about your flight hours, training goals, or preferred days to visit Hicks Airfield (T67)..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500"></textarea>
+            </div>
+
+            <button type="submit" class="min-h-[48px] w-full py-4 px-6 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-sm sm:text-base shadow-md shadow-longhorn-500/20 transition-all">
+              Submit Membership &amp; Tour Request
+            </button>
+          </form>
+
+          <div id="applicationSuccess" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+            <strong class="font-display font-bold block mb-1"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Application Received</strong>
+            <span id="applicationSummaryText"></span>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div id="faq" class="lg:col-span-5 space-y-4">
+          <div class="mb-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700">Quick Answers</span>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mt-1">Frequently Asked Questions</h3>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(0)" class="min-h-[48px] w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm text-slate-900">
+              <span>What does "dry lease on Hobbs time" mean?</span>
+              <i id="faqIcon0" class="fa-solid fa-plus text-longhorn-600 text-xs"></i>
+            </button>
+            <div id="faqBody0" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every club aircraft rate ($75/hr for N6046K and N816EV, $85/hr for N5329W and N84358, and $125/hr for N616TF) is a <strong>dry lease rate</strong> billed by <strong>Hobbs time</strong>. Fuel is not included in the hourly rate—members pay for fuel separately.
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(1)" class="min-h-[48px] w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm text-slate-900">
+              <span>Which airplanes are in the Cowtown Flying Club fleet?</span>
+              <i id="faqIcon1" class="fa-solid fa-plus text-longhorn-600 text-xs"></i>
+            </button>
+            <div id="faqBody1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Our fleet consists of five aircraft based at Hicks Airfield (T67): Cessna 150 <strong>N6046K</strong> ($75/hr), Piper Cherokee 160 <strong>N5329W</strong> ($85/hr), Cessna 172 <strong>N84358</strong> ($85/hr), Light Sport RV-12 <strong>N616TF</strong> ($125/hr), and Light Sport Evektor <strong>N816EV</strong> ($75/hr).
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(2)" class="min-h-[48px] w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-sm text-slate-900">
+              <span>Can student pilots or Sport Pilots join the club?</span>
+              <i id="faqIcon2" class="fa-solid fa-plus text-longhorn-600 text-xs"></i>
+            </button>
+            <div id="faqBody2" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes. Student pilots, Sport Pilots, Private Pilots, and instrument-rated pilots are welcome, subject to club checkout requirements and CFI sign-off per aircraft type.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER WITH LOGO ("logo FWFC.jpg")
+  ====================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="logo FWFC.jpg"
+          alt="Cowtown Flying Club Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/110x58/FFFFFF/C85A28?text=COWTOWN+FC';"
+          class="h-12 w-auto object-contain"
+        />
+        <div>
+          <span class="font-display font-bold text-base text-slate-900 block">Cowtown Flying Club</span>
+          <span class="font-mono text-xs text-slate-500">Hicks Airfield (T67) • Fort Worth, Texas • Dry Lease Hobbs Rates</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+        <a href="#fleet" class="hover:text-slate-900">Fleet</a>
+        <a href="#savings-sim" class="hover:text-slate-900">Savings Chart</a>
+        <a href="#airfield" class="hover:text-slate-900">T67 Wind Ops</a>
+        <a href="#crew" class="hover:text-slate-900">CFIs &amp; Crew</a>
+        <button type="button" onclick="openCompareModal()" class="text-sky-700 font-bold hover:underline">Compare Fleet</button>
+        <button type="button" onclick="openPortalModal()" class="text-longhorn-600 font-bold hover:underline">Dispatch Board</button>
+      </div>
+
+      <p class="font-mono text-xs text-slate-400">
+        © <span id="currentYear"></span> Cowtown Flying Club
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. INTERACTIVE MODALS (SPECS, SIDE-BY-SIDE COMPARE, DISPATCH, INQUIRY)
+  ====================================================================== -->
+  <!-- Aircraft Details Modal -->
+  <div id="aircraftModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="relative h-52 sm:h-60 bg-slate-100">
+        <img
+          id="modalAircraftImg"
+          src=""
+          alt="Aircraft"
+          onerror="this.onerror=null;this.src='https://placehold.co/800x450/F1F5F9/0F172A?text=Aircraft+Detail';"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
+        <button
+          type="button"
+          onclick="closeModal('aircraftModal')"
+          aria-label="Close Aircraft Modal"
+          class="min-w-[44px] min-h-[44px] absolute top-4 right-4 rounded-full bg-white/95 text-slate-900 hover:bg-white flex items-center justify-center shadow-sm"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between text-white">
+          <div>
+            <span id="modalAircraftTag" class="font-mono text-xs font-bold text-amber-300 uppercase block"></span>
+            <h3 id="modalAircraftTitle" class="font-display font-bold text-xl sm:text-2xl"></h3>
+          </div>
+          <div class="text-right">
+            <span class="font-mono text-[10px] text-slate-200 block">DRY • HOBBS</span>
+            <span id="modalAircraftRate" class="font-mono font-bold text-xl text-amber-300"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <p id="modalAircraftDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-[10px] text-slate-500 block">ENGINE</span>
+            <span id="modalEngine" class="font-mono font-bold text-xs text-slate-900"></span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-[10px] text-slate-500 block">CRUISE / FUEL</span>
+            <span id="modalCruise" class="font-mono font-bold text-xs text-slate-900"></span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-[10px] text-slate-500 block">CAPACITY</span>
+            <span id="modalLoad" class="font-mono font-bold text-xs text-slate-900"></span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-[10px] text-slate-500 block">BILLING</span>
+            <span id="modalCert" class="font-mono font-bold text-xs text-longhorn-600"></span>
+          </div>
+        </div>
+
+        <ul id="modalAvionicsList" class="grid sm:grid-cols-2 gap-2 text-xs text-slate-700"></ul>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="closeModal('aircraftModal'); openPortalModal();" class="min-h-[46px] flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-sm transition-all">
+            Open Dispatch &amp; Hobbs Tally
+          </button>
+          <a href="#membership" onclick="closeModal('aircraftModal')" class="min-h-[46px] py-3 px-5 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-sm flex items-center justify-center transition-all">
+            Apply to Join
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Fleet Comparison Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 modal-backdrop flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-4xl w-full p-5 sm:p-8 border border-slate-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
+        <div>
+          <span class="font-mono text-xs font-semibold text-sky-700 uppercase">Side-by-Side Aircraft Matrix</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900">Compare Cowtown Flying Club Fleet</h3>
+        </div>
+        <button type="button" onclick="closeModal('compareModal')" aria-label="Close Compare Modal" class="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 text-slate-700 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 mb-4">
+        Toggle up to <strong>3 aircraft</strong> below to compare dry Hobbs rates, fuel burn, cruise speed, and mission fit:
+      </p>
+
+      <!-- Multi-Select Tail Toggles -->
+      <div id="compareTogglePills" class="flex flex-wrap gap-2 mb-6"></div>
+
+      <!-- Responsive Comparison Table -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead id="compareTableHead" class="bg-slate-50 border-b border-slate-200"></thead>
+          <tbody id="compareTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Member Dispatch Board & Live Reservation Request Drawer/Modal -->
+  <div id="portalModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 modal-backdrop flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-8 border border-slate-200 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
+        <div class="flex items-center gap-3">
+          <img
+            src="logo FWFC.jpg"
+            alt="Cowtown Flying Club Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/70x40/FFFFFF/C85A28?text=FC';"
+            class="h-9 w-auto object-contain"
+          />
+          <div>
+            <span class="font-mono text-[11px] font-semibold text-longhorn-600 uppercase">T67 Flight Ops &amp; Dispatch</span>
+            <h3 class="font-display font-bold text-xl text-slate-900">Dispatch Board &amp; Slot Reservation</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('portalModal')" class="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Day & Tail Filter Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button type="button" onclick="setDispatchDay('Today')" data-day="Today" class="dispatch-day-btn min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-slate-900 text-white">Today</button>
+          <button type="button" onclick="setDispatchDay('Tomorrow')" data-day="Tomorrow" class="dispatch-day-btn min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-600">Tomorrow</button>
+          <button type="button" onclick="setDispatchDay('Weekend')" data-day="Weekend" class="dispatch-day-btn min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-600">Weekend</button>
+        </div>
+
+        <select id="dispatchTailFilter" onchange="renderDispatchBoard()" class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs font-bold text-slate-900">
+          <option value="all">All 5 Club Aircraft</option>
+          <option value="N6046K">N6046K • Cessna 150 ($75/hr)</option>
+          <option value="N5329W">N5329W • Cherokee 160 ($85/hr)</option>
+          <option value="N84358">N84358 • Cessna 172 ($85/hr)</option>
+          <option value="N616TF">N616TF • Light Sport RV-12 ($125/hr)</option>
+          <option value="N816EV">N816EV • Light Sport Evektor ($75/hr)</option>
+        </select>
+      </div>
+
+      <!-- Interactive Dispatch Rows with Tap-to-Book Time Slots -->
+      <div id="dispatchBoardList" class="space-y-3 mb-6"></div>
+
+      <!-- Quick Hobbs Dry Billing Calculator -->
+      <div class="rounded-2xl bg-sand border border-slate-200 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-slate-800">HOBBS DRY FLIGHT TALLY</span>
+          <span class="font-mono text-[10px] text-slate-500">FUEL EXCLUDED</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="tallyPlaneSelect" class="block font-mono text-[10px] font-bold text-slate-600 mb-1">AIRCRAFT (DRY HOBBS)</label>
+            <select id="tallyPlaneSelect" onchange="calculateHobbsTally()" class="min-h-[42px] w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs font-bold text-slate-900">
+              <option value="75">N6046K — Cessna 150 ($75/hr)</option>
+              <option value="85" selected>N5329W — Cherokee 160 ($85/hr)</option>
+              <option value="85">N84358 — Cessna 172 ($85/hr)</option>
+              <option value="125">N616TF — Light Sport RV-12 ($125/hr)</option>
+              <option value="75">N816EV — Light Sport Evektor ($75/hr)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tallyHobbsHours" class="block font-mono text-[10px] font-bold text-slate-600 mb-1">HOBBS HOURS</label>
+            <input id="tallyHobbsHours" type="number" step="0.1" min="0" value="2.0" oninput="calculateHobbsTally()" class="min-h-[42px] w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono text-xs font-bold text-slate-900" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <span class="text-xs font-semibold text-slate-700">Estimated Dry Lease Total:</span>
+          <span id="hobbsTallyTotal" class="font-mono text-lg font-extrabold text-longhorn-600">$170.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Inquiry / Slot Booking Modal -->
+  <div id="inquiryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold text-longhorn-600 uppercase">Hicks Airfield (T67)</span>
+          <h3 id="inquiryModalSubject" class="font-display font-bold text-lg text-slate-900">Schedule a Visit</h3>
+        </div>
+        <button type="button" onclick="closeModal('inquiryModal')" class="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleQuickInquiry(event)" class="space-y-3">
+        <input type="text" required placeholder="Your Name" class="min-h-[44px] w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500" />
+        <input type="email" required placeholder="Email Address" class="min-h-[44px] w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500" />
+        <textarea id="inquiryModalNotes" rows="3" required placeholder="Preferred day/time at T67 or questions about our $75–$125/hr dry Hobbs fleet..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-longhorn-500"></textarea>
+        <button type="submit" class="min-h-[48px] w-full py-3 rounded-xl bg-longhorn-500 hover:bg-longhorn-600 text-white font-display font-bold text-sm shadow-sm transition-all">
+          Confirm Request
+        </button>
+      </form>
+
+      <div id="quickInquirySuccess" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> Sent! A club representative at T67 will confirm shortly.
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Bottom Action Bar with Safe-Area Padding -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2.5 pb-safe-mobile shadow-lg">
+    <div class="grid grid-cols-2 gap-2.5">
+      <button type="button" onclick="openCompareModal()" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 border border-slate-300 font-display font-bold text-xs flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-code-compare text-sky-600"></i>
+        <span>Compare Fleet</span>
+      </button>
+      <button type="button" onclick="openInquiryModal('Book T67 Hangar Tour')" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-longhorn-500 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs">
+        <span>Book T67 Tour</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT APPLICATION LOGIC
+  ====================================================================== -->
+  <script>
+    // 1. Live Zulu (UTC) & Fort Worth Central Time Clock
+    function updateZuluClock() {
+      const now = new Date();
+      const zHrs = String(now.getUTCHours()).padStart(2, '0');
+      const zMins = String(now.getUTCMinutes()).padStart(2, '0');
+      const ctStr = now.toLocaleTimeString('en-US', {
+        timeZone: 'America/Chicago',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      const el = document.getElementById('zuluClock');
+      if (el) el.textContent = `${zHrs}:${zMins}Z / ${ctStr} CT`;
+    }
+    updateZuluClock();
+    setInterval(updateZuluClock, 15000);
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // 2. Slide-Over Mobile Drawer Controls
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileDrawerBackdrop.classList.remove('hidden');
+      mobileDrawer.classList.remove('translate-x-full');
+    });
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('translate-x-full');
+      mobileDrawerBackdrop.classList.add('hidden');
+    }
+
+    // 3. Live T67 Wind & Crosswind Component Calculator
+    function updateWindCalculator() {
+      const windDir = Number(document.getElementById('windDirSlider').value);
+      const windSpd = Number(document.getElementById('windSpeedSlider').value);
+
+      document.getElementById('windDirVal').textContent = String(windDir).padStart(3, '0');
+      document.getElementById('windSpeedVal').textContent = windSpd;
+
+      // Rotate wind arrow on compass (wind comes FROM windDir)
+      const vec = document.getElementById('windVectorGroup');
+      if (vec) vec.setAttribute('transform', `translate(160, 88) rotate(${windDir})`);
+
+      // Calculate headwind for Runway 14 (140°) vs Runway 32 (320°)
+      const rad14 = ((windDir - 140) * Math.PI) / 180;
+      const hw14 = Math.round(windSpd * Math.cos(rad14));
+      const xw = Math.abs(Math.round(windSpd * Math.sin(rad14)));
+
+      const useRwy14 = hw14 >= 0;
+      const activeHw = useRwy14 ? hw14 : -hw14;
+
+      const badge = document.getElementById('recommendedRwyBadge');
+      badge.textContent = useRwy14 ? 'RECOMMENDED: RWY 14' : 'RECOMMENDED: RWY 32';
+      badge.className = useRwy14
+        ? 'px-3 py-1.5 rounded-xl font-mono text-xs font-extrabold bg-longhorn-500 text-white'
+        : 'px-3 py-1.5 rounded-xl font-mono text-xs font-extrabold bg-sky-600 text-white';
+
+      document.getElementById('headwindComponentVal').textContent =
+        windSpd === 0 ? 'CALM WIND' : `+${activeHw} KTS HEADWIND`;
+      document.getElementById('crosswindComponentVal').textContent = `${xw} KTS X-WIND`;
+    }
+    updateWindCalculator();
+
+    // 4. Full Runway Photo Toggle in Hero
+    let fullRunwayShown = false;
+    function toggleFullRunwayView() {
+      fullRunwayShown = !fullRunwayShown;
+      ['heroScrim', 'heroContentContainer'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('opacity-0', fullRunwayShown);
+        el.classList.toggle('pointer-events-none', fullRunwayShown);
+      });
+
+      document.getElementById('toggleRunwayLabel').textContent = fullRunwayShown
+        ? 'Show Hero & Lead Form'
+        : 'View Full Runway Photo';
+      document.getElementById('toggleRunwayIcon').className = fullRunwayShown
+        ? 'fa-solid fa-eye-slash text-sky-600'
+        : 'fa-solid fa-eye text-longhorn-500';
+    }
+
+    // 5. Exact 5-Aircraft Fleet Data (Dry Lease, Fuel Not Included, Hobbs Time)
+    const fleetData = [
+      {
+        id: 'n6046k',
+        tail: 'N6046K',
+        category: 'trainer',
+        badge: 'PRIMARY TRAINER',
+        tailLabel: 'N6046K • CESSNA 150',
+        name: 'Cessna 150 (N6046K)',
+        hourlyRate: 75,
+        rate: '$75 / hr',
+        engine: '100 HP Piston',
+        cruiseKt: 95,
+        cruise: '95 KTAS',
+        burnGph: 5.5,
+        maxPayloadLbs: 460,
+        fuelType: '100LL Avgas (~5.5 GPH)',
+        seats: '2 Seats',
+        license: 'Student & Private Pilots',
+        cert: 'Dry • Hobbs',
+        missionFit: 'Primary training, pattern work & low-cost time building',
+        image: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Affordable two-place primary trainer at $75/hr dry on Hobbs time. Great for pattern work at T67, foundational flight skills, and budget-friendly hours.',
+        avionics: [
+          'Dry Lease: $75/hr Hobbs (Fuel Not Included)',
+          'Est. Burn: ~5.5 GPH (100LL)',
+          '2-Seat Trainer Cabin',
+          'ADS-B Equipped for T67 & Local Ops'
+        ]
+      },
+      {
+        id: 'n5329w',
+        tail: 'N5329W',
+        category: 'crosscountry',
+        badge: '4-SEAT LOW-WING',
+        tailLabel: 'N5329W • PIPER CHEROKEE 160',
+        name: 'Piper Cherokee 160 (N5329W)',
+        hourlyRate: 85,
+        rate: '$85 / hr',
+        engine: '160 HP Piston',
+        cruiseKt: 115,
+        cruise: '115 KTAS',
+        burnGph: 8.5,
+        maxPayloadLbs: 740,
+        fuelType: '100LL Avgas (~8.5 GPH)',
+        seats: '4 Seats',
+        license: 'Student, Private & IFR',
+        cert: 'Dry • Hobbs',
+        missionFit: '4-seat regional cross-country & IFR training',
+        image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Four-seat Piper Cherokee 160 at $85/hr dry on Hobbs time. Stable handling in North Texas breezes and ideal for cross-country flights.',
+        avionics: [
+          'Dry Lease: $85/hr Hobbs (Fuel Not Included)',
+          'Est. Burn: ~8.5 GPH (100LL)',
+          '4-Seat Cabin',
+          'Cross-Country & Navigation Ready'
+        ]
+      },
+      {
+        id: 'n84358',
+        tail: 'N84358',
+        category: 'crosscountry',
+        badge: '4-SEAT HIGH-WING',
+        tailLabel: 'N84358 • CESSNA 172',
+        name: 'Cessna 172 (N84358)',
+        hourlyRate: 85,
+        rate: '$85 / hr',
+        engine: '160 HP Piston',
+        cruiseKt: 115,
+        cruise: '115 KTAS',
+        burnGph: 8.5,
+        maxPayloadLbs: 720,
+        fuelType: '100LL Avgas (~8.5 GPH)',
+        seats: '4 Seats',
+        license: 'Student, Private & IFR',
+        cert: 'Dry • Hobbs',
+        missionFit: 'All-around 4-seat training, passengers & Texas trips',
+        image: 'https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Versatile four-seat Cessna 172 at $85/hr dry on Hobbs time. Suited for primary instruction, instrument work, and regional cross-country trips.',
+        avionics: [
+          'Dry Lease: $85/hr Hobbs (Fuel Not Included)',
+          'Est. Burn: ~8.5 GPH (100LL)',
+          '4-Seat High-Wing Visibility',
+          'ADS-B Equipped'
+        ]
+      },
+      {
+        id: 'n616tf',
+        tail: 'N616TF',
+        category: 'lightsport',
+        badge: 'LIGHT SPORT RV-12',
+        tailLabel: 'N616TF • LIGHT SPORT RV-12',
+        name: 'Light Sport RV-12 (N616TF)',
+        hourlyRate: 125,
+        rate: '$125 / hr',
+        engine: '100 HP Rotax',
+        cruiseKt: 118,
+        cruise: '118 KTAS',
+        burnGph: 4.5,
+        maxPayloadLbs: 480,
+        fuelType: '91+ Mogas or 100LL (~4.5 GPH)',
+        seats: '2 Seats',
+        license: 'Sport & Private Pilots',
+        cert: 'Dry • Hobbs',
+        missionFit: 'Modern Light Sport touring & crisp handling',
+        image: 'https://images.unsplash.com/photo-1559060017-445fb9722f2a?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Light Sport RV-12 at $125/hr dry on Hobbs time. Nimble handling, clear canopy views, and low fuel burn (~4.5 GPH).',
+        avionics: [
+          'Dry Lease: $125/hr Hobbs (Fuel Not Included)',
+          'Est. Burn: ~4.5 GPH (Mogas / 100LL)',
+          'Light Sport & Private Eligible',
+          'Modern Cockpit & ADS-B'
+        ]
+      },
+      {
+        id: 'n816ev',
+        tail: 'N816EV',
+        category: 'lightsport',
+        badge: 'LIGHT SPORT EVEKTOR',
+        tailLabel: 'N816EV • LIGHT SPORT EVEKTOR',
+        name: 'Light Sport Evektor (N816EV)',
+        hourlyRate: 75,
+        rate: '$75 / hr',
+        engine: '100 HP Rotax',
+        cruiseKt: 108,
+        cruise: '108 KTAS',
+        burnGph: 3.8,
+        maxPayloadLbs: 470,
+        fuelType: '91+ Mogas or 100LL (~3.8 GPH)',
+        seats: '2 Seats',
+        license: 'Sport & Private Pilots',
+        cert: 'Dry • Hobbs',
+        missionFit: 'Ultra-low fuel burn sport flying & panoramic views',
+        image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Light Sport Evektor at $75/hr dry on Hobbs time. Wide visibility and ultra-low ~3.8 GPH fuel burn make it a top choice for local and sport flying.',
+        avionics: [
+          'Dry Lease: $75/hr Hobbs (Fuel Not Included)',
+          'Est. Burn: ~3.8 GPH (Mogas / 100LL)',
+          'Light Sport & Private Eligible',
+          'Panoramic Canopy Visibility'
+        ]
+      }
+    ];
+
+    let activeSpotlightId = 'n6046k';
+
+    function renderSpotlightTabs() {
+      const container = document.getElementById('spotlightTailTabs');
+      container.innerHTML = fleetData
+        .map((ac) => {
+          const active = ac.id === activeSpotlightId;
+          return `
+            <button
+              type="button"
+              onclick="selectSpotlightAircraft('${ac.id}')"
+              class="min-h-[40px] shrink-0 px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all ${
+                active
+                  ? 'bg-longhorn-500 text-white shadow-2xs'
+                  : 'bg-white text-slate-700 hover:bg-slate-200/70 border border-slate-200'
+              }"
+            >
+              ${ac.tail} • $${ac.hourlyRate}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectSpotlightAircraft(id) {
+      const ac = fleetData.find((item) => item.id === id) || fleetData[0];
+      activeSpotlightId = ac.id;
+      renderSpotlightTabs();
+
+      document.getElementById('spotImg').src = ac.image;
+      document.getElementById('spotImg').alt = ac.name;
+      document.getElementById('spotTailBadge').textContent = ac.tail;
+      document.getElementById('spotCatBadge').textContent = ac.badge;
+      document.getElementById('spotLicense').textContent = ac.license;
+      document.getElementById('spotTitle').textContent = ac.name;
+      document.getElementById('spotPrice').textContent = ac.rate;
+      document.getElementById('spotSummary').textContent = ac.summary;
+
+      document.getElementById('spotDryGauge').textContent = ac.rate;
+      document.getElementById('spotBurnGauge').textContent = `~${ac.burnGph} GPH`;
+      document.getElementById('spotCruiseGauge').textContent = ac.cruise;
+      document.getElementById('spotSeatsGauge').textContent = ac.seats;
+
+      document.getElementById('spotAvionicsTags').innerHTML = ac.avionics
+        .map(
+          (tag) => `
+          <span class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-mono text-[11px] text-slate-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-check text-emerald-600 text-[10px]"></i>
+            <span>${tag}</span>
+          </span>
+        `
+        )
+        .join('');
+
+      document.getElementById('spotCheckoutLabel').textContent = `Schedule Checkout in ${ac.tail}`;
+      document.getElementById('spotCheckoutBtn').onclick = () =>
+        openInquiryModal(`Checkout / Flight in ${ac.name} (${ac.rate} Dry Hobbs)`);
+      document.getElementById('spotDetailsBtn').onclick = () => openAircraftModal(ac.id);
+
+      updateMissionSimulator();
+    }
+
+    // Interactive Texas Mission & Range Simulator
+    function updateMissionSimulator() {
+      const ac = fleetData.find((item) => item.id === activeSpotlightId) || fleetData[0];
+      const hrs = Number(document.getElementById('missionHoursSlider').value);
+      const payload = Number(document.getElementById('missionPayloadSlider').value);
+      const fuelPrice = Number(document.getElementById('missionFuelSlider').value);
+
+      document.getElementById('missionHoursVal').textContent = hrs.toFixed(1);
+      document.getElementById('missionPayloadVal').textContent = payload;
+      document.getElementById('missionFuelVal').textContent = fuelPrice.toFixed(2);
+
+      // Payload check
+      const payloadBadge = document.getElementById('missionPayloadStatus');
+      if (payload <= ac.maxPayloadLbs) {
+        payloadBadge.textContent = `OK (${payload} / ${ac.maxPayloadLbs} LBS)`;
+        payloadBadge.className = 'font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        payloadBadge.textContent = `OVER (${payload} > ${ac.maxPayloadLbs} LBS)`;
+        payloadBadge.className = 'font-mono text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+      }
+
+      // Range & Costs
+      const rangeNm = Math.round(ac.cruiseKt * hrs);
+      const dryCost = ac.hourlyRate * hrs;
+      const gallons = ac.burnGph * hrs;
+      const fuelCost = gallons * fuelPrice;
+      const totalCost = dryCost + fuelCost;
+
+      document.getElementById('missionRangeNm').textContent = `${rangeNm} NM`;
+      document.getElementById('missionDryCost').textContent = `$${dryCost.toFixed(2)}`;
+      document.getElementById('missionGallonsLabel').textContent = gallons.toFixed(1);
+      document.getElementById('missionFuelCost').textContent = `$${fuelCost.toFixed(2)}`;
+      document.getElementById('missionTotalCost').textContent = `$${totalCost.toFixed(2)}`;
+
+      // Update SVG range circle radius (clamped 16..76)
+      const radius = Math.min(76, Math.max(16, Math.round(rangeNm * 0.34)));
+      const circle = document.getElementById('missionRangeCircle');
+      if (circle) circle.setAttribute('r', radius);
+
+      // Reachable destinations list
+      const destinations = [
+        { name: 'Granbury (KGDJ)', nm: 38 },
+        { name: 'Waco (KACT)', nm: 88 },
+        { name: 'Oklahoma City (KPWA)', nm: 155 },
+        { name: 'Austin (KAUS)', nm: 175 },
+        { name: 'Fredericksburg (KT82)', nm: 205 }
+      ];
+      const reachable = destinations.filter((d) => rangeNm >= d.nm).map((d) => d.name);
+      document.getElementById('reachableDestText').textContent =
+        reachable.length > 0
+          ? reachable.join(' • ')
+          : 'Local DFW Practice Area & Pattern Ops (KT67)';
+    }
+
+    function jumpToAircraft(id) {
+      selectSpotlightAircraft(id);
+      document.getElementById('aircraftSpotlightPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderFleet(filter = 'all') {
+      const grid = document.getElementById('fleetGrid');
+      const items = filter === 'all' ? fleetData : fleetData.filter((item) => item.category === filter);
+
+      grid.innerHTML = items
+        .map(
+          (ac) => `
+          <article class="min-w-[84vw] sm:min-w-0 snap-center bg-white rounded-3xl overflow-hidden border ${
+            ac.id === activeSpotlightId ? 'border-longhorn-500 ring-2 ring-longhorn-500/15' : 'border-slate-200'
+          } shadow-xs hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div>
+              <div class="relative h-52 bg-slate-100 overflow-hidden cursor-pointer" onclick="jumpToAircraft('${ac.id}')">
+                <img
+                  src="${ac.image}"
+                  alt="${ac.name}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=${ac.tail}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-slate-900 font-mono text-[11px] font-extrabold shadow-2xs">
+                  ${ac.badge}
+                </span>
+                <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                  <span class="font-mono text-xs font-extrabold text-white bg-slate-900/75 px-2.5 py-1 rounded-lg">${ac.tail}</span>
+                  <span class="px-3 py-1 rounded-xl bg-longhorn-500 text-white font-mono text-xs font-extrabold shadow-2xs">${ac.rate} DRY</span>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-1">${ac.name}</h3>
+                <p class="text-xs font-mono font-bold text-amber-700 mb-3">
+                  <i class="fa-solid fa-clock mr-1"></i>Dry Lease • Fuel Excluded • Hobbs Time
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">${ac.summary}</p>
+
+                <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-center">
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <span class="font-mono text-[10px] text-slate-500 block">DRY RATE</span>
+                    <span class="font-mono font-extrabold text-xs text-longhorn-600">${ac.rate}</span>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <span class="font-mono text-[10px] text-slate-500 block">FUEL BURN</span>
+                    <span class="font-mono font-bold text-xs text-slate-900">~${ac.burnGph} GPH</span>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <span class="font-mono text-[10px] text-slate-500 block">CABIN</span>
+                    <span class="font-mono font-bold text-xs text-sky-700">${ac.seats}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-1 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="jumpToAircraft('${ac.id}')"
+                class="min-h-[44px] py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-route text-longhorn-600"></i>
+                <span>Mission Sim</span>
+              </button>
+              <button
+                type="button"
+                onclick="openAircraftModal('${ac.id}')"
+                class="min-h-[44px] py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+              >
+                <span>Specs</span>
+                <i class="fa-solid fa-arrow-right text-amber-300"></i>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function filterFleet(category) {
+      document.querySelectorAll('.fleet-filter-btn').forEach((btn) => {
+        btn.className =
+          btn.dataset.filter === category
+            ? 'fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-2xs transition-all'
+            : 'fleet-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      });
+      renderFleet(category);
+    }
+
+    selectSpotlightAircraft('n6046k');
+    renderFleet('all');
+
+    // 6. Side-by-Side Aircraft Comparison Modal
+    let selectedCompareIds = ['n6046k', 'n84358', 'n616tf'];
+
+    function openCompareModal() {
+      renderCompareModal();
+      document.getElementById('compareModal').classList.remove('hidden');
+    }
+
+    function toggleCompareTail(id) {
+      if (selectedCompareIds.includes(id)) {
+        if (selectedCompareIds.length > 1) {
+          selectedCompareIds = selectedCompareIds.filter((item) => item !== id);
+        }
+      } else {
+        if (selectedCompareIds.length >= 3) {
+          selectedCompareIds.shift();
+        }
+        selectedCompareIds.push(id);
+      }
+      renderCompareModal();
+    }
+
+    function renderCompareModal() {
+      const pillsEl = document.getElementById('compareTogglePills');
+      pillsEl.innerHTML = fleetData
+        .map((ac) => {
+          const active = selectedCompareIds.includes(ac.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleCompareTail('${ac.id}')"
+              class="min-h-[42px] px-3.5 py-2 rounded-xl font-mono text-xs font-bold border transition-all ${
+                active
+                  ? 'bg-longhorn-500 text-white border-longhorn-500 shadow-2xs'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }"
+            >
+              <i class="fa-solid ${active ? 'fa-square-check' : 'fa-square'} mr-1.5"></i>${ac.tail} (${ac.rate})
+            </button>
+          `;
+        })
+        .join('');
+
+      const compared = fleetData.filter((ac) => selectedCompareIds.includes(ac.id));
+
+      document.getElementById('compareTableHead').innerHTML = `
+        <tr>
+          <th class="p-3.5 font-mono text-xs text-slate-500">SPECIFICATION</th>
+          ${compared
+            .map(
+              (ac) => `
+              <th class="p-3.5 font-display font-bold text-slate-900">
+                <span class="font-mono text-[11px] text-longhorn-600 block">${ac.tail}</span>
+                ${ac.name.replace(` (${ac.tail})`, '')}
+              </th>
+            `
+            )
+            .join('')}
+        </tr>
+      `;
+
+      const rows = [
+        { label: 'Club Rate (Dry Hobbs)', render: (ac) => `<strong class="font-mono text-longhorn-600">${ac.rate} Dry</strong>` },
+        { label: 'Fuel Included?', render: () => `<span class="font-mono text-xs text-amber-700">No (Dry Lease)</span>` },
+        { label: 'Billing Basis', render: () => `<span class="font-mono text-xs font-bold">Hobbs Time</span>` },
+        { label: 'Est. Fuel Burn', render: (ac) => `<span class="font-mono">~${ac.burnGph} GPH</span>` },
+        { label: 'Cruise Speed', render: (ac) => `<span class="font-mono">${ac.cruise}</span>` },
+        { label: 'Seating / Payload', render: (ac) => `${ac.seats} (~${ac.maxPayloadLbs} lbs)` },
+        { label: 'Pilot Eligibility', render: (ac) => ac.license },
+        { label: 'Best Mission Fit', render: (ac) => ac.missionFit }
+      ];
+
+      document.getElementById('compareTableBody').innerHTML = rows
+        .map(
+          (row) => `
+          <tr>
+            <td class="p-3.5 font-mono text-xs font-bold text-slate-600 bg-slate-50/60">${row.label}</td>
+            ${compared.map((ac) => `<td class="p-3.5 text-slate-800">${row.render(ac)}</td>`).join('')}
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    // 7. Interactive Dispatch Board & Live Slot Reservation
+    let activeDispatchDay = 'Today';
+
+    function setDispatchDay(day) {
+      activeDispatchDay = day;
+      document.querySelectorAll('.dispatch-day-btn').forEach((btn) => {
+        btn.className =
+          btn.dataset.day === day
+            ? 'dispatch-day-btn min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-slate-900 text-white'
+            : 'dispatch-day-btn min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-600';
+      });
+      renderDispatchBoard();
+    }
+
+    function renderDispatchBoard() {
+      const filterTail = document.getElementById('dispatchTailFilter').value;
+      const items = filterTail === 'all' ? fleetData : fleetData.filter((ac) => ac.tail === filterTail);
+
+      const slotsByDay = {
+        Today: ['09:00 CT', '13:30 CT', '16:30 CT'],
+        Tomorrow: ['08:00 CT', '11:00 CT', '15:00 CT'],
+        Weekend: ['07:30 CT', '10:30 CT', '14:00 CT']
+      };
+
+      const slots = slotsByDay[activeDispatchDay] || slotsByDay.Today;
+
+      document.getElementById('dispatchBoardList').innerHTML = items
+        .map(
+          (ac) => `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-xs font-extrabold text-slate-900">${ac.tail} • ${ac.name.replace(` (${ac.tail})`, '')}</span>
+                <span class="font-mono text-[11px] text-longhorn-600 font-bold ml-2">${ac.rate} Dry Hobbs</span>
+              </div>
+              <span class="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                KT67 ONLINE
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[10px] text-slate-500">${activeDispatchDay.toUpperCase()} SLOTS:</span>
+              ${slots
+                .map(
+                  (slot) => `
+                  <button
+                    type="button"
+                    onclick="reserveDispatchSlot('${ac.name}', '${ac.rate}', '${activeDispatchDay}', '${slot}')"
+                    class="min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-longhorn-500 hover:text-white text-slate-800 border border-slate-200 font-mono text-xs font-bold transition-colors"
+                  >
+                    ${slot}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function reserveDispatchSlot(planeName, rate, day, slot) {
+      closeModal('portalModal');
+      openInquiryModal(`Reserve ${planeName} (${day} @ ${slot})`);
+      const notes = document.getElementById('inquiryModalNotes');
+      if (notes) {
+        notes.value = `Requesting flight/checkout slot for ${planeName} (${rate} Dry Hobbs, fuel excluded) on ${day} at ${slot} from Hicks Airfield (T67).`;
+      }
+    }
+
+    // 8. Standard Modals
+    function openAircraftModal(id) {
+      const ac = fleetData.find((item) => item.id === id);
+      if (!ac) return;
+
+      document.getElementById('modalAircraftImg').src = ac.image;
+      document.getElementById('modalAircraftTag').textContent = ac.tailLabel;
+      document.getElementById('modalAircraftTitle').textContent = ac.name;
+      document.getElementById('modalAircraftRate').textContent = `${ac.rate} Dry`;
+      document.getElementById('modalAircraftDesc').textContent = ac.summary;
+      document.getElementById('modalEngine').textContent = ac.engine;
+      document.getElementById('modalCruise').textContent = `${ac.cruise} (~${ac.burnGph} GPH)`;
+      document.getElementById('modalLoad').textContent = ac.seats;
+      document.getElementById('modalCert').textContent = ac.cert;
+
+      document.getElementById('modalAvionicsList').innerHTML = ac.avionics
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.getElementById('aircraftModal').classList.remove('hidden');
+    }
+
+    function openPortalModal() {
+      renderDispatchBoard();
+      calculateHobbsTally();
+      document.getElementById('portalModal').classList.remove('hidden');
+    }
+
+    function openInquiryModal(subject) {
+      document.getElementById('inquiryModalSubject').textContent = subject || 'Schedule a Visit';
+      document.getElementById('quickInquirySuccess').classList.add('hidden');
+      document.getElementById('inquiryModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    ['aircraftModal', 'compareModal', 'portalModal', 'inquiryModal'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    // 9. Dry Lease + Fuel Cost & Visual Bar Chart Estimator
+    function updateCostEstimator() {
+      const [dryStr, gphStr, fboStr, label] = document.getElementById('calcAircraft').value.split('|');
+      const dryHr = Number(dryStr);
+      const burnGph = Number(gphStr);
+      const fboHr = Number(fboStr);
+      const fuelPrice = Number(document.getElementById('calcFuelPrice').value);
+      const monthlyHrs = Number(document.getElementById('hoursSlider').value);
+      const annualHrs = monthlyHrs * 12;
+      const annualDues = 360;
+
+      const annualDry = dryHr * annualHrs;
+      const annualFuel = Math.round(burnGph * fuelPrice * annualHrs);
+      const clubTotal = annualDry + annualFuel + annualDues;
+      const fboTotal = fboHr * annualHrs;
+      const savings = Math.max(0, fboTotal - clubTotal);
+      const effectiveHourly = clubTotal / annualHrs;
+      const hourlyAdvantage = Math.max(1, fboHr - (dryHr + burnGph * fuelPrice));
+      const breakEvenHrs = (annualDues / hourlyAdvantage).toFixed(1);
+      const extraHours = Math.floor(savings / effectiveHourly);
+
+      document.getElementById('hoursDisplay').textContent = monthlyHrs;
+      document.getElementById('calcTailHeader').textContent = label.toUpperCase();
+      document.getElementById('annualHoursBadge').textContent = `${annualHrs} HOBBS HRS / YR`;
+      document.getElementById('clubDryAnnual').textContent = `$${annualDry.toLocaleString()}`;
+      document.getElementById('clubFuelAnnual').textContent = `$${annualFuel.toLocaleString()}`;
+      document.getElementById('clubTotalAnnualBarLabel').textContent = `$${clubTotal.toLocaleString()} / yr`;
+      document.getElementById('effectiveHourlyCost').textContent = `~$${effectiveHourly.toFixed(2)} / hr`;
+      document.getElementById('breakEvenHours').textContent = `~${breakEvenHrs} hrs / yr`;
+      document.getElementById('fboAnnualCost').textContent = `$${fboTotal.toLocaleString()} / yr`;
+      document.getElementById('annualSavings').textContent = `$${savings.toLocaleString()} / yr`;
+      document.getElementById('extraHoursMsg').textContent =
+        extraHours > 0
+          ? `That's ~${extraHours} extra Hobbs hours in your logbook!`
+          : 'Competitive dry-lease club flying at Hicks Airfield (T67).';
+
+      // Proportional bar widths relative to FBO total
+      const maxBar = Math.max(fboTotal, clubTotal);
+      document.getElementById('barDrySegment').style.width = `${Math.min(100, (annualDry / maxBar) * 100)}%`;
+      document.getElementById('barFuelSegment').style.width = `${Math.min(100, (annualFuel / maxBar) * 100)}%`;
+      document.getElementById('barDuesSegment').style.width = `${Math.min(100, Math.max(2, (annualDues / maxBar) * 100))}%`;
+    }
+    updateCostEstimator();
+
+    // 10. Modal Hobbs Dry Tally Calculator
+    function calculateHobbsTally() {
+      const rate = Number(document.getElementById('tallyPlaneSelect').value) || 0;
+      const hrs = Number(document.getElementById('tallyHobbsHours').value) || 0;
+      document.getElementById('hobbsTallyTotal').textContent = `$${(rate * hrs).toFixed(2)}`;
+    }
+
+    // 11. FAQ Accordion Toggle
+    function toggleFaq(index) {
+      const body = document.getElementById(`faqBody${index}`);
+      const icon = document.getElementById(`faqIcon${index}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-minus text-longhorn-600 text-xs' : 'fa-solid fa-plus text-longhorn-600 text-xs';
+    }
+
+    // 11B. Club-Approved Flight Instructors Directory & Filter Logic
+    const instructorsData = [
+      {
+        id: 'lonny-landry',
+        name: 'Lonny Landry',
+        initials: 'LL',
+        accentClass: 'bg-longhorn-500/10 text-longhorn-600 border-longhorn-500/25',
+        email: 'j3cub6605h@gmail.com',
+        phoneDisplay: '+1 (817) 714-5207',
+        phoneTel: '+18177145207',
+        ratingsSummary: 'CFI & CFII & MEI & ATP & A&P & IA',
+        ratings: ['CFI', 'CFII', 'MEI', 'ATP', 'A&P', 'IA'],
+        training: [
+          'Private Pilot Training',
+          'Instrument Pilot Training',
+          'Commercial Pilot Training',
+          'Multi-Engine Training',
+          'CFI Training'
+        ],
+        aircraft: [
+          { label: 'Cessna 172 (N84358)', filterKey: 'Cessna 172', selectVal: 'N84358 Cessna 172 ($85/hr Dry)' },
+          { label: 'Piper Cherokee PA-28 (N5329W)', filterKey: 'Cherokee PA-28', selectVal: 'N5329W Cherokee 160 ($85/hr Dry)' },
+          { label: 'RV-12iS (N616TF)', filterKey: 'RV-12iS', selectVal: 'N616TF RV-12 LS ($125/hr Dry)' }
+        ]
+      },
+      {
+        id: 'douglas-campbell',
+        name: 'Douglas Campbell',
+        initials: 'DC',
+        accentClass: 'bg-sky-500/10 text-sky-700 border-sky-500/25',
+        email: 'dougc48@hotmail.com',
+        phoneDisplay: '+1 (940) 841-4746',
+        phoneTel: '+19408414746',
+        ratingsSummary: 'CFI & CFII & ATP & MEI',
+        ratings: ['CFI', 'CFII', 'ATP', 'MEI'],
+        training: [
+          'Private Pilot Training',
+          'Instrument Pilot Training',
+          'Commercial Pilot Training',
+          'CFI Training'
+        ],
+        aircraft: [
+          { label: 'Cessna 172 (N84358)', filterKey: 'Cessna 172', selectVal: 'N84358 Cessna 172 ($85/hr Dry)' },
+          { label: 'Piper Cherokee PA-28 (N5329W)', filterKey: 'Cherokee PA-28', selectVal: 'N5329W Cherokee 160 ($85/hr Dry)' },
+          { label: 'RV-12iS (N616TF)', filterKey: 'RV-12iS', selectVal: 'N616TF RV-12 LS ($125/hr Dry)' }
+        ]
+      },
+      {
+        id: 'jan-khela',
+        name: 'Jan Khela',
+        initials: 'JK',
+        accentClass: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25',
+        email: 'jankhela68@gmail.com',
+        phoneDisplay: '+1 (929) 326-7313',
+        phoneTel: '+19293267313',
+        ratingsSummary: 'CFI & CFII',
+        ratings: ['CFI', 'CFII'],
+        training: [
+          'Private Pilot Training',
+          'Instrument Pilot Training',
+          'Commercial Pilot Training'
+        ],
+        aircraft: [
+          { label: 'Cessna 172 (N84358)', filterKey: 'Cessna 172', selectVal: 'N84358 Cessna 172 ($85/hr Dry)' },
+          { label: 'Cessna 150 (N6046K)', filterKey: 'Cessna 150', selectVal: 'N6046K Cessna 150 ($75/hr Dry)' },
+          { label: 'Piper Cherokee PA-28 (N5329W)', filterKey: 'Cherokee PA-28', selectVal: 'N5329W Cherokee 160 ($85/hr Dry)' }
+        ]
+      },
+      {
+        id: 'adel-elfadali',
+        name: 'Adel Elfadali',
+        initials: 'AE',
+        accentClass: 'bg-amber-500/10 text-amber-800 border-amber-500/25',
+        email: 'adelfadali@gmail.com',
+        phoneDisplay: '+1 (612) 433-3400',
+        phoneTel: '+16124333400',
+        ratingsSummary: 'CFI',
+        ratings: ['CFI'],
+        training: [
+          'Private Pilot Training',
+          'Instrument Pilot Training',
+          'Commercial Pilot Training'
+        ],
+        aircraft: [
+          { label: 'Piper Cherokee PA-28 (N5329W)', filterKey: 'Cherokee PA-28', selectVal: 'N5329W Cherokee 160 ($85/hr Dry)' },
+          { label: 'Cessna 150 (N6046K)', filterKey: 'Cessna 150', selectVal: 'N6046K Cessna 150 ($75/hr Dry)' },
+          { label: 'Cessna 172 (N84358)', filterKey: 'Cessna 172', selectVal: 'N84358 Cessna 172 ($85/hr Dry)' },
+          { label: 'RV-12iS (N616TF)', filterKey: 'RV-12iS', selectVal: 'N616TF RV-12 LS ($125/hr Dry)' }
+        ]
+      }
+    ];
+
+    function renderInstructors(filter = 'all') {
+      const grid = document.getElementById('instructorsGrid');
+      if (!grid) return;
+
+      const filtered = instructorsData.filter((cfi) => {
+        if (filter === 'all') return true;
+        if (filter === 'CFII') return cfi.ratings.includes('CFII');
+        if (filter === 'ATP') return cfi.ratings.includes('ATP') || cfi.ratings.includes('MEI') || cfi.ratings.includes('A&P');
+        return cfi.aircraft.some((ac) => ac.filterKey === filter);
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (cfi) => `
+          <article class="rounded-3xl bg-slate-50/75 border border-slate-200 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+            <div class="space-y-5">
+              <!-- Top Header: Avatar Badge, Name & Credentials -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl border ${cfi.accentClass} font-display font-bold text-lg flex items-center justify-center shrink-0">
+                    ${cfi.initials}
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 leading-tight">${cfi.name}</h3>
+                    <span class="font-mono text-xs font-bold text-longhorn-600 block mt-0.5">${cfi.ratingsSummary}</span>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">
+                  KT67 CFI
+                </span>
+              </div>
+
+              <!-- Direct Contact Bar: Phone & Email -->
+              <div class="grid sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-white border border-slate-200">
+                <a
+                  href="tel:${cfi.phoneTel}"
+                  class="min-h-[40px] flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 text-xs font-mono font-bold text-slate-800 transition-colors"
+                >
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-phone text-[11px]"></i>
+                  </span>
+                  <span class="truncate">${cfi.phoneDisplay}</span>
+                </a>
+                <a
+                  href="mailto:${cfi.email}?subject=Cowtown%20Flying%20Club%20Flight%20Training%20%2F%20Checkout"
+                  class="min-h-[40px] flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 text-xs font-mono font-semibold text-sky-700 transition-colors"
+                >
+                  <span class="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-envelope text-[11px]"></i>
+                  </span>
+                  <span class="truncate">${cfi.email}</span>
+                </a>
+              </div>
+
+              <!-- Training Programs Offered -->
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                  Training Programs Offered
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${cfi.training
+                    .map(
+                      (prog) => `
+                      <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                        <i class="fa-solid fa-check text-emerald-600 text-[10px] mr-1"></i>${prog}
+                      </span>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- Approved Club Aircraft -->
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                  Approved Club Aircraft
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${cfi.aircraft
+                    .map(
+                      (ac) => `
+                      <span class="px-2.5 py-1 rounded-lg bg-sand border border-longhorn-500/25 font-mono text-[11px] font-bold text-slate-800">
+                        <i class="fa-solid fa-plane text-longhorn-600 text-[10px] mr-1"></i>${ac.label}
+                      </span>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Call, Email, or Request Training/Checkout -->
+            <div class="mt-6 pt-4 border-t border-slate-200/80 grid grid-cols-12 gap-2">
+              <a
+                href="tel:${cfi.phoneTel}"
+                aria-label="Call ${cfi.name}"
+                class="col-span-3 sm:col-span-3 min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-slate-200 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+              >
+                <i class="fa-solid fa-phone"></i>
+                <span>Call</span>
+              </a>
+              <a
+                href="mailto:${cfi.email}?subject=Cowtown%20Flying%20Club%20Training%20Inquiry"
+                aria-label="Email ${cfi.name}"
+                class="col-span-3 sm:col-span-3 min-h-[44px] py-2.5 px-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+              >
+                <i class="fa-solid fa-envelope"></i>
+                <span>Email</span>
+              </a>
+              <button
+                type="button"
+                onclick="requestInstructorSession('${cfi.id}')"
+                class="col-span-6 sm:col-span-6 min-h-[44px] py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-longhorn-600 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+              >
+                <span>Request Training</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function filterInstructors(filter) {
+      document.querySelectorAll('.cfi-filter-btn').forEach((btn) => {
+        btn.className =
+          btn.dataset.cfiFilter === filter
+            ? 'cfi-filter-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-2xs transition-all'
+            : 'cfi-filter-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      });
+      renderInstructors(filter);
+    }
+
+    function requestInstructorSession(cfiId) {
+      const cfi = instructorsData.find((item) => item.id === cfiId);
+      if (!cfi) return;
+
+      // Pre-select the instructor's primary aircraft in the membership/inquiry select if available
+      const appAircraftEl = document.getElementById('appAircraft');
+      if (appAircraftEl && cfi.aircraft[0]) {
+        appAircraftEl.value = cfi.aircraft[0].selectVal;
+      }
+
+      openInquiryModal(`Training / Checkout with ${cfi.name}`);
+      const notes = document.getElementById('inquiryModalNotes');
+      if (notes) {
+        const aircraftNames = cfi.aircraft.map((a) => a.label).join(', ');
+        notes.value = `Requesting flight training or club aircraft checkout with ${cfi.name} (${cfi.ratingsSummary} • ${cfi.phoneDisplay} / ${cfi.email}) at Hicks Airfield (T67). Approved aircraft: ${aircraftNames}.`;
+      }
+    }
+
+    renderInstructors('all');
+
+    // 12. Form Handlers
+    function handleHeroLeadSubmit(e) {
+      e.preventDefault();
+      document.getElementById('heroLeadSuccess').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function handleQuickInquiry(e) {
+      e.preventDefault();
+      document.getElementById('quickInquirySuccess').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function handleMembershipSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('appFullName').value.trim();
+      const level = document.getElementById('appCertificate').value;
+      const plane = document.getElementById('appAircraft').value;
+
+      document.getElementById('applicationSummaryText').textContent =
+        `Thank you, ${name}. Your inquiry (${level} • ${plane}) has been logged for Hicks Airfield (T67).`;
+      document.getElementById('applicationSuccess').classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
