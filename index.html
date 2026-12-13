@@ -585,7 +585,7 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
   <section id="airport">
     <div class="w">
       <h2 class="rv">Airport conditions</h2>
-      <p class="sub rv">Current weather, field data and a runway advisor. Move the wind sliders to see how each runway performs.</p>
+      <p class="sub rv">Automatic live METAR feed from KFTW (Fort Worth Meacham), field data for Hicks Airfield (T67), and a runway advisor. Move the wind sliders to test how each runway performs.</p>
       <div class="ap rv">
         <div class="pn">
           <h3 id="apT">Airport</h3>
@@ -598,13 +598,16 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
             <div><b id="wxw">-</b><span>WIND</span></div>
             <div><b id="wxv">-</b><span>VISIBILITY (SM)</span></div>
             <div><b id="wxa">-</b><span>ALTIMETER</span></div>
-            <div><b id="wxt">-</b><span>TEMP / DEW (°C)</span></div>
+            <div><b id="wxt">-</b><span>TEMP / DEW (&deg;C)</span></div>
             <div><b id="wxd">-</b><span>DENSITY ALT (ft)</span></div>
           </div>
           <div id="src" class="note" style="margin:0"></div>
+          <div id="wxSync" class="note" style="margin:4px 0 0;font-size:.8rem"></div>
           <div class="raw" id="raw"></div>
           <table style="margin-top:14px">
-            <thead><tr><th>Runway</th><th>Length</th><th>Width</th><th>Surface</th></tr></thead>
+            <thead>
+              <tr><th>Runway</th><th>Length</th><th>Width</th><th>Surface</th></tr>
+            </thead>
             <tbody id="rwT"></tbody>
           </table>
         </div>
@@ -621,74 +624,59 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
             <text y="4" text-anchor="middle" fill="#8fa8c4" font-size="9">WIND FROM</text>
           </svg>
           <label>Aircraft<select id="acSel"></select></label>
-          <label>Wind from <span id="dV"></span>°<input id="wd" type="range" min="0" max="360" step="10" value="270"></label>
+          <label>Wind from <span id="dV"></span>&deg;<input id="wd" type="range" min="0" max="360" step="10" value="270"></label>
           <label>Wind speed <span id="sV"></span> kt<input id="ws" type="range" min="0" max="35" value="10"></label>
           <div class="rec" id="rec"></div>
           <table style="margin-top:12px">
-            <thead><tr><th>Rwy</th><th>Head</th><th>Cross</th><th>Length</th></tr></thead>
+            <thead>
+              <tr><th>Rwy</th><th>Head</th><th>Cross</th><th>Length</th></tr>
+            </thead>
             <tbody id="adv"></tbody>
           </table>
-          <p class="note">Advisory only. Use the winds from official sources, your aircraft's POH and your own judgment. Wind direction is compared against runway headings as entered, so use consistent magnetic or true values.</p>
+          <p class="note">Advisory only. Use official weather briefings, your aircraft's POH, and your own pilot judgment. Wind direction is compared against runway headings as entered.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Club Aircraft Fleet Section -->
   <section id="fleet" class="alt">
     <div class="w">
       <h2 class="rv">Our aircraft</h2>
-      <p class="sub rv">Browse our five club aircraft in the interactive slider below, filter by type, use left/right arrow keys, expand specs and notes, and estimate dry-lease Hobbs time.</p>
-      <div class="lease-banner" role="note">
-        <strong>Dry-Lease Pricing Disclosure:</strong> All prices are <strong>dry lease</strong>, <strong>fuel is not included</strong>, and the <strong>rate is based on Hobbs time</strong>. Every aircraft books through Flight Circle.
+      <p class="sub rv">Swipe or browse our club aircraft slider. Every aircraft books through Flight Circle — <strong>all prices are dry lease rates based on Hobbs time; fuel is not included.</strong></p>
+
+      <div class="fleet-banner">
+        <strong>Dry Lease Policy:</strong> All club hourly prices shown below are <strong>dry lease rates billed by Hobbs time</strong>. <strong>Fuel is not included</strong> and is paid by the renter/member.
       </div>
-      <div class="fleet-controls">
-        <div class="tabs" id="fT" role="group" aria-label="Filter aircraft by category"></div>
-        <div class="fleet-tools">
-          <input id="fSearch" type="search" placeholder="Search aircraft or N-number..." aria-label="Search aircraft">
+
+      <div class="fleet-toolbar">
+        <div class="tabs" id="fT" style="margin-bottom:0"></div>
+        <div class="fleet-controls">
+          <input id="fSearch" type="search" placeholder="Search tail or model..." aria-label="Search aircraft">
           <select id="fSort" aria-label="Sort aircraft">
-            <option value="default">Sort: Featured</option>
-            <option value="price-asc">Rate: Low to High</option>
-            <option value="price-desc">Rate: High to Low</option>
-            <option value="name-asc">Name: A to Z</option>
+            <option value="order">Fleet order</option>
+            <option value="rate-asc">Dry rate: low to high</option>
+            <option value="rate-desc">Dry rate: high to low</option>
+            <option value="name">Name A–Z</option>
           </select>
         </div>
       </div>
-      <div id="fSlider" class="ac-slider" tabindex="0" aria-roledescription="carousel" aria-label="Club aircraft slider"></div>
-    </div>
-  </section>
 
-  <!-- Membership -->
-  <section id="membership" class="mem">
-    <div class="w">
-      <h2 class="rv">Membership</h2>
-      <p class="sub rv">Two simple options with low yearly dues. Acceptance is at the discretion of club management.</p>
-      <div class="grid" style="margin-bottom:22px">
-        <article class="card pg">
-          <div class="cb">
-            <h3>Flying member</h3>
-            <div class="price">$125<small> /year</small></div>
-            <ul>
-              <li>Rent club aircraft (all prices dry lease, fuel is not included, rate based on Hobbs time)</li>
-              <li>Renter buys fuel and provides proof of renters insurance</li>
-              <li>Arrange your own instructor, pre-approved by the club</li>
-            </ul>
+      <div class="slider-shell" id="fleetSlider" role="region" aria-roledescription="carousel" aria-label="Club aircraft photo slider">
+        <div class="slider-top">
+          <div class="slider-counter" id="slideCounter">Aircraft 1 of 5</div>
+          <div class="slider-nav-btns">
+            <button type="button" class="btn sm gh" id="prevSlide" aria-label="Previous aircraft">&larr; Prev</button>
+            <button type="button" class="btn sm gh" id="nextSlide" aria-label="Next aircraft">Next &rarr;</button>
           </div>
-        </article>
-        <article class="card pg">
-          <div class="cb">
-            <h3>Non-flying member</h3>
-            <div class="price">$10<small> /year</small></div>
-            <ul>
-              <li>Join all club activities</li>
-              <li>Support the club</li>
-            </ul>
-          </div>
-        </article>
+        </div>
+
+        <div class="slide-viewport" id="slideViewport" tabindex="0">
+          <div class="slide-track" id="slideTrack"></div>
+        </div>
+
+        <div class="slide-pills" id="slideDots" role="tablist" aria-label="Choose aircraft slide"></div>
+        <div class="slide-jump-row" id="slideJumpRow"></div>
       </div>
-      <p style="max-width:44em">To apply for a flying membership, print and complete the forms below, then email them to <a href="mailto:Cowtownflyingclub@gmail.com" style="color:#ff9444">Cowtownflyingclub@gmail.com</a> or mail them to Cowtown Flying Club, c/o Haider Alrubaiie, 208 Calle De Establo, Fort Worth, TX 76108. Questions about an application: <a href="tel:8174753583" style="color:#ff9444">(817) 475-3583</a>.</p>
-      <a class="btn" href="#forms">Get the forms</a>
-      <a class="btn gh" href="#start">Contact us</a>
     </div>
   </section>
 
