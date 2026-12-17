@@ -1360,7 +1360,7 @@ function renderFleet(nextType) {
       '<div class="ac-stage" id="acStage" title="Swipe left or right to browse aircraft">' +
         '<div class="ac-photo-track' + enterClass + '" id="acPhotoTrack">' +
           studioPlaneSvg(ac) +
-          '<img src="' + esc(ac.img) + '" alt="' + esc(ac.name + " — " + ac.reg) + '" onerror="this.remove()">' +
+'<img src="' + esc(ac.img) + '" alt="' + esc(ac.name + ' — ' + ac.reg) + '" onload="this.closest(\'.ph,.ac-stage\')?.classList.add(\'has-photo\')" onerror="console.warn(\'Missing image:\', this.src)">'
         "</div>" +
       "</div>" +
       '<div class="ac-info" id="acInfo">' +
