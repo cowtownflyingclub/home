@@ -21,12 +21,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
 :root{
   --n:#0a1a2c;--p:#12294a;--p2:#1a3a60;--o:#ff7a1a;--l:#2b4668;
   --m:#8fa8c4;--g:#3ddc97;
   --h:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --b:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b:"Inter",Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -192,23 +193,22 @@ h2.rv.in::after{width:64px}
 .av{font:700 3.8rem var(--h);color:#fff}
 
 /* Fleet Dry-Lease Banner, Controls & Dynamic Detail Panel */
-.lease-banner{
+.fleet-banner,.lease-banner{
   background:#fff4ec;border:1.5px solid #f0b284;border-left:5px solid #c4570a;
   color:#3c1900;border-radius:8px;padding:13px 18px;margin-bottom:20px;font-size:.96rem;
 }
-.lease-banner strong{color:#8c3b03}
-.fleet-controls{
+.fleet-banner strong,.lease-banner strong{color:#8c3b03}
+.fleet-toolbar,.fleet-controls{
   display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
   margin-bottom:18px;
 }
-.fleet-controls .tabs{margin-bottom:0}
-.fleet-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.alt .fleet-tools input,.alt .fleet-tools select{
+.fleet-toolbar .tabs,.fleet-controls .tabs{margin-bottom:0}
+.fleet-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.alt .fleet-controls input,.alt .fleet-controls select{
   background:#fff;color:#0c1d30;border:1px solid #b9c9d9;border-radius:6px;
   padding:8px 12px;font:inherit;font-size:.92rem;width:auto;min-width:170px;
 }
 .ac-meta{display:flex;gap:6px;flex-wrap:wrap}
-.ac-actions{display:flex;gap:8px;align-items:center}
 
 /* Dynamic Aircraft Slider & Stage */
 .ac-slider{
@@ -290,8 +290,8 @@ h2.rv.in::after{width:64px}
   background:#12294a;color:#fff;border:1px solid var(--l);border-radius:6px;
   padding:7px 8px;font:700 1rem var(--h);text-align:right;width:100%;
 }
-.hobbs-total{font:700 2.1rem/1 var(--h);color:var(--g);margin:10px 0 4px}
-.hobbs-note{font-size:.84rem;color:#c3d5e8;margin:0}
+.hobbs-total{font:700 2.3rem/1 var(--h);color:var(--g);margin:10px 0 4px}
+.hobbs-note{font-size:.85rem;color:#c3d5e8;margin:0}
 .ac-dots{
   display:flex;justify-content:center;gap:8px;padding:12px 20px;
   background:#f3f7fb;border-top:1px solid #dbe5ef;
@@ -301,8 +301,6 @@ h2.rv.in::after{width:64px}
   background:#fff;padding:0;cursor:pointer;transition:transform .15s,background .15s;
 }
 .ac-dot[aria-selected="true"]{background:#ff7a1a;border-color:#c4570a;transform:scale(1.2)}
-.hobbs-total{font:700 2.3rem/1 var(--h);color:var(--g);margin:10px 0 4px}
-.hobbs-note{font-size:.85rem;color:#c3d5e8;margin:0}
 
 /* Instructor Filters & Tags */
 .i-filters{display:grid;gap:10px;margin-bottom:22px}
@@ -346,9 +344,6 @@ input[type=range]{padding:0;accent-color:var(--o)}
 .alt .note{color:#4d647c}
 
 /* Membership, Programs, FAQ, Forms, Steps */
-.mem{background:var(--p);border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
-.price{font:700 3.2rem var(--h);color:#fff;line-height:1}
-.price small{font:400 1rem var(--b);color:var(--m)}
 .ldr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #cdd9e5}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
 .pg{border-left:4px solid var(--o)}
@@ -415,7 +410,7 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
   #dr{display:none}
 }
 @media(max-width:800px){
-  .ap,.lead .in,.steps,.two,.prg .dt,.ac-detail-grid,.ac-slide-body{grid-template-columns:1fr}
+  .ap,.lead .in,.steps,.two,.prg .dt,.ac-slide-body{grid-template-columns:1fr}
   .ac-stage{border-right:0;border-bottom:1px solid #e1eaf3;min-height:240px}
   .stats{grid-template-columns:1fr 1fr}
   .hero canvas{width:100%;right:0;opacity:.4}
@@ -431,7 +426,7 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
 }
 @media(max-width:560px){
   .logo span{font-size:1.1rem}
-  .lst,.ac-spec-list{grid-template-columns:1fr}
+  .lst{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -585,7 +580,7 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
   <section id="airport">
     <div class="w">
       <h2 class="rv">Airport conditions</h2>
-      <p class="sub rv">Automatic live METAR feed from KFTW (Fort Worth Meacham), field data for Hicks Airfield (T67), and a runway advisor. Move the wind sliders to test how each runway performs.</p>
+      <p class="sub rv">Automatic live METAR feed from KAFW (Fort Worth Alliance), field data for Hicks Airfield (T67), and a runway advisor. Move the wind sliders to test how each runway performs.</p>
       <div class="ap rv">
         <div class="pn">
           <h3 id="apT">Airport</h3>
@@ -639,6 +634,7 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
     </div>
   </section>
 
+  <!-- Our Aircraft -->
   <section id="fleet" class="alt">
     <div class="w">
       <h2 class="rv">Our aircraft</h2>
@@ -649,34 +645,19 @@ footer{padding:30px 0;color:var(--m);font-size:.9rem}
       </div>
 
       <div class="fleet-toolbar">
-        <div class="tabs" id="fT" style="margin-bottom:0"></div>
+        <div class="tabs" id="fT"></div>
         <div class="fleet-controls">
           <input id="fSearch" type="search" placeholder="Search tail or model..." aria-label="Search aircraft">
           <select id="fSort" aria-label="Sort aircraft">
             <option value="order">Fleet order</option>
-            <option value="rate-asc">Dry rate: low to high</option>
-            <option value="rate-desc">Dry rate: high to low</option>
-            <option value="name">Name A–Z</option>
+            <option value="price-asc">Dry rate: low to high</option>
+            <option value="price-desc">Dry rate: high to low</option>
+            <option value="name-asc">Name A–Z</option>
           </select>
         </div>
       </div>
 
-      <div class="slider-shell" id="fleetSlider" role="region" aria-roledescription="carousel" aria-label="Club aircraft photo slider">
-        <div class="slider-top">
-          <div class="slider-counter" id="slideCounter">Aircraft 1 of 5</div>
-          <div class="slider-nav-btns">
-            <button type="button" class="btn sm gh" id="prevSlide" aria-label="Previous aircraft">&larr; Prev</button>
-            <button type="button" class="btn sm gh" id="nextSlide" aria-label="Next aircraft">Next &rarr;</button>
-          </div>
-        </div>
-
-        <div class="slide-viewport" id="slideViewport" tabindex="0">
-          <div class="slide-track" id="slideTrack"></div>
-        </div>
-
-        <div class="slide-pills" id="slideDots" role="tablist" aria-label="Choose aircraft slide"></div>
-        <div class="slide-jump-row" id="slideJumpRow"></div>
-      </div>
+      <div class="ac-slider" id="fSlider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Club aircraft photo slider"></div>
     </div>
   </section>
 
@@ -1055,7 +1036,7 @@ var AIRCRAFT = [
     xw: 12,
     seats: 2,
     cruise: "95 kt",
-    img src: "Cessna1501",
+    img: "Cessna1501.jpeg",
     tags: ["Dry lease", "Hobbs time", "Fuel not included"],
     notes: "Economical two-seat high-wing trainer with navy and gold trim, ideal for primary instruction, pattern work, and low-cost time building."
   },
@@ -1071,7 +1052,7 @@ var AIRCRAFT = [
     xw: 17,
     seats: 4,
     cruise: "112 kt",
-    img src: "pilperCherokee1601.jpeg",
+    img: "PilperCherokee1601.jpeg",
     tags: ["Dry lease", "Hobbs time", "Fuel not included"],
     notes: "Four-seat low-wing PA-28 cruiser finished in green and gold stripes, suited for primary training, instrument practice, and cross-country flights."
   },
@@ -1270,14 +1251,6 @@ function studioPlaneSvg(a) {
   );
 }
 
-function pic(src, alt, inner, hasPhoto) {
-  var cls = "ph" + (hasPhoto && src ? " has-photo" : "");
-  var imgTag = src
-    ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" onerror="this.parentNode.classList.remove(\'has-photo\');this.remove()">'
-    : "";
-  return '<div class="' + cls + '">' + inner + imgTag + "</div>";
-}
-
 // ===== DYNAMIC AIRCRAFT SLIDER, FILTER, SPECS DRAWER & HOBBS ESTIMATOR =====
 var fleetTypes = ["All"].concat(AIRCRAFT.map(function (a) { return a.type; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }));
 var curFleetType = "All";
@@ -1321,6 +1294,8 @@ function renderFleet(nextType) {
 
   var list = getFilteredFleet();
   var sliderEl = $("fSlider");
+  if (!sliderEl) return;
+
   if (!list.length) {
     sliderEl.innerHTML =
       '<div style="padding:28px;text-align:center">' +
@@ -1360,7 +1335,7 @@ function renderFleet(nextType) {
       '<div class="ac-stage" id="acStage" title="Swipe left or right to browse aircraft">' +
         '<div class="ac-photo-track' + enterClass + '" id="acPhotoTrack">' +
           studioPlaneSvg(ac) +
-'<img src="' + esc(ac.img) + '" alt="' + esc(ac.name + ' — ' + ac.reg) + '" onload="this.closest(\'.ph,.ac-stage\')?.classList.add(\'has-photo\')" onerror="console.warn(\'Missing image:\', this.src)">'
+          '<img src="' + esc(ac.img) + '" alt="' + esc(ac.name + " — " + ac.reg) + '" onerror="this.remove()">' +
         "</div>" +
       "</div>" +
       '<div class="ac-info" id="acInfo">' +
@@ -1564,7 +1539,7 @@ function renderInstructors(ratingFilter, aircraftFilter) {
       : "";
     return (
       '<article class="card">' +
-        pic(i.photo, i.name, '<span class="av">' + esc(ini) + "</span>", false) +
+        '<div class="ph"><span class="av">' + esc(ini) + "</span></div>" +
         '<div class="cb">' +
           "<h3>" + esc(i.name) + "</h3>" +
           '<span class="reg">' + esc(i.role) + "</span>" +
@@ -1642,10 +1617,14 @@ var SAMPLE = {
 };
 
 function loadWx() {
-  fetch("https://aviationweather.gov/api/data/metar?ids=" + encodeURIComponent(WX_STATION) + "&format=json")
-    .then(function (r) { if (!r.ok) throw new Error("wx"); return r.json(); })
-    .then(function (j) { if (!j || !j.length) throw new Error("empty"); showWx(j[0], true); })
-    .catch(function () { showWx(SAMPLE, false); });
+  try {
+    fetch("https://aviationweather.gov/api/data/metar?ids=" + encodeURIComponent(WX_STATION) + "&format=json")
+      .then(function (r) { if (!r.ok) throw new Error("wx"); return r.json(); })
+      .then(function (j) { if (!j || !j.length) throw new Error("empty"); showWx(j[0], true); })
+      .catch(function () { showWx(SAMPLE, false); });
+  } catch (err) {
+    showWx(SAMPLE, false);
+  }
 }
 
 function adv() {
@@ -1708,8 +1687,10 @@ function submitLead(formEl, okEl) {
         body: JSON.stringify(d)
       }).then(function (r) { if (r.ok) done(); }).catch(function () {});
     } else {
-      var body = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
-      location.href = "mailto:" + CLUB_EMAIL + "?subject=" + encodeURIComponent("Website lead: " + (d.goal || "Inquiry")) + "&body=" + encodeURIComponent(body);
+      try {
+        var body = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
+        window.open("mailto:" + CLUB_EMAIL + "?subject=" + encodeURIComponent("Website lead: " + (d.goal || "Inquiry")) + "&body=" + encodeURIComponent(body), "_self");
+      } catch (err) {}
       done();
     }
   });
