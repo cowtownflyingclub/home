@@ -303,6 +303,11 @@ h2.rv.in::after{width:64px}
 .ac-dot[aria-selected="true"]{background:#ff7a1a;border-color:#c4570a;transform:scale(1.2)}
 
 /* Instructor Filters & Tags */
+    '<div class="ph">' +
+  '<span class="av">' + esc(ini) + '</span>' +
+  (i.photo ? '<img src="' + esc(i.photo) + '" alt="' + esc(i.name) + '" loading="lazy" style="object-position:center 20%" onerror="this.remove()">' : '') +
+'</div>' +
+  '<div class="ph"><span class="av">' + esc(ini) + "</span></div>" +
 .i-filters{display:grid;gap:10px;margin-bottom:22px}
 .i-filters .tabs{margin-bottom:0}
 .i-filter-label{font:600 .8rem var(--h);letter-spacing:.08em;text-transform:uppercase;color:#4d647c;margin-right:4px;align-self:center}
