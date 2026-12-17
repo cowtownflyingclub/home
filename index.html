@@ -21,13 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
 <style>
 :root{
   --n:#0a1a2c;--p:#12294a;--p2:#1a3a60;--o:#ff7a1a;--l:#2b4668;
   --m:#8fa8c4;--g:#3ddc97;
   --h:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --b:"Inter",Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -1617,14 +1616,10 @@ var SAMPLE = {
 };
 
 function loadWx() {
-  try {
-    fetch("https://aviationweather.gov/api/data/metar?ids=" + encodeURIComponent(WX_STATION) + "&format=json")
-      .then(function (r) { if (!r.ok) throw new Error("wx"); return r.json(); })
-      .then(function (j) { if (!j || !j.length) throw new Error("empty"); showWx(j[0], true); })
-      .catch(function () { showWx(SAMPLE, false); });
-  } catch (err) {
-    showWx(SAMPLE, false);
-  }
+  fetch("https://aviationweather.gov/api/data/metar?ids=" + encodeURIComponent(WX_STATION) + "&format=json")
+    .then(function (r) { if (!r.ok) throw new Error("wx"); return r.json(); })
+    .then(function (j) { if (!j || !j.length) throw new Error("empty"); showWx(j[0], true); })
+    .catch(function () { showWx(SAMPLE, false); });
 }
 
 function adv() {
@@ -1687,10 +1682,8 @@ function submitLead(formEl, okEl) {
         body: JSON.stringify(d)
       }).then(function (r) { if (r.ok) done(); }).catch(function () {});
     } else {
-      try {
-        var body = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
-        window.open("mailto:" + CLUB_EMAIL + "?subject=" + encodeURIComponent("Website lead: " + (d.goal || "Inquiry")) + "&body=" + encodeURIComponent(body), "_self");
-      } catch (err) {}
+      var body = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
+      location.href = "mailto:" + CLUB_EMAIL + "?subject=" + encodeURIComponent("Website lead: " + (d.goal || "Inquiry")) + "&body=" + encodeURIComponent(body);
       done();
     }
   });
